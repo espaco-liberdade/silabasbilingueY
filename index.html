@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sílaba Y (Jogo) - Casa Bilíngue Kids</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Configurações Globais */
+        body { font-family: 'Poppins', sans-serif; background-color: #f0f7ff; color: #333; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        .kids-font { font-family: 'Fredoka', sans-serif; }
+        
+        /* Cartões */
+        .card-word { 
+            background: white; 
+            border-radius: 24px; 
+            border: 3px solid #e0e7ff; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease; 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden;
+        }
+        .card-word:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: #a78bfa; }
+        
+        /* Botões de Sílaba (Interativos para o Jogo) */
+        .syllable-game-btn { 
+            background: #f3f0ff; 
+            border: 2px solid #ddd6fe; 
+            color: #6d28d9; 
+            padding: 8px 16px; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            font-size: 1.3rem; 
+            cursor: pointer; 
+            font-family: 'Fredoka', sans-serif;
+            transition: all 0.2s;
+            user-select: none;
+            min-width: 45px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .syllable-game-btn:hover { background: #e9d5ff; transform: scale(1.05); }
+        .syllable-game-btn:active { transform: scale(0.95); }
+
+        /* Estados do Jogo */
+        .syllable-correct {
+            background-color: #22c55e !important;
+            border-color: #16a34a !important;
+            color: white !important;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+            pointer-events: none;
+        }
+        
+        .syllable-wrong {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Botão Imagem */
+        .emoji-container { position: relative; }
+        .emoji-btn { cursor: pointer; transition: transform 0.2s; -webkit-tap-highlight-color: transparent; }
+        .emoji-btn.completed { animation: pulse-green 1s infinite; }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* Botões de Áudio */
+        .btn-audio { 
+            background: #e0f2fe; color: #0284c7; width: 32px; height: 32px; border-radius: 50%; 
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer; 
+            border: 1px solid #bae6fd; transition: background 0.2s; flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-audio:hover { background: #0ea5e9; color: white; }
+        
+        /* Tipografia */
+        .transcription { color: #ea580c; font-weight: 600; font-size: 0.85rem; }
+        .translation-text { color: #64748b; font-size: 0.8rem; font-weight: 500; display: block; margin-top: 2px; }
+        .simplified-pron { color: #7c3aed; font-size: 0.75rem; font-style: italic; opacity: 0.9; }
+
+        /* Navegação */
+        .header-sticky { position: sticky; top: 0; z-index: 50; background: rgba(240, 247, 255, 0.98); backdrop-filter: blur(12px); padding: 5px 0; border-bottom: 1px solid #e0e7ff; }
+        .nav-row { display: flex; justify-content: center; gap: 6px; padding: 4px; flex-wrap: wrap; }
+        .nav-dot { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; font-weight: bold; font-family: 'Fredoka', sans-serif; text-decoration: none; transition: transform 0.2s; font-size: 1rem; }
+        .nav-dot:hover { transform: scale(1.15); }
+        .nav-label { width: 100%; text-align: center; font-size: 0.7rem; color: #64748b; font-weight: 600; margin-top: 2px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Vocab Grid */
+        .vocab-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 768px) { .vocab-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .vocab-grid { grid-template-columns: repeat(3, 1fr); } }
+        .vocab-item { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+        .vocab-content { flex: 1; display: flex; flex-direction: column; }
+        .vocab-en { font-family: 'Inter', sans-serif; font-weight: 700; color: #1e293b; font-size: 1rem; }
+        .vocab-pt { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 600; margin-top: 2px; }
+        .vocab-ipa { font-family: 'Courier New', monospace; color: #f59e0b; font-size: 0.8rem; margin-top: 2px; }
+        
+        .btn-nav-main { transition: all 0.3s; box-shadow: 0 4px 0 rgba(0,0,0,0.1); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-nav-main:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="p-3 md:p-6 pb-20">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Navegação Topo -->
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+            <a href="https://espaco-liberdade.github.io/CasaBilingueKids/" class="btn-nav-main bg-indigo-600 text-white font-bold py-3 px-8 rounded-full text-center w-full sm:w-auto"><span>🏠</span> Voltar ao Menu</a>
+            <a href="https://espaco-liberdade.github.io/silabasbilingue/" class="btn-nav-main bg-orange-500 text-white font-bold py-3 px-8 rounded-full text-center w-full sm:w-auto"><span>🔤</span> Menu Sílabas</a>
+        </div>
+
+        <header class="text-center mb-6">
+            <h1 class="kids-font text-4xl md:text-5xl text-purple-600 mb-2 drop-shadow-sm">CASA BILÍNGUE KIDS</h1>
+            <p class="text-orange-500 font-semibold italic text-sm md:text-base">O jeito mais natural de criar um pequeno bilíngue</p>
+            <div class="inline-block bg-yellow-400 px-6 py-2 rounded-full mt-4 shadow-md transform rotate-1">
+                <span class="kids-font text-xl text-white tracking-wide">Módulo: Letra Y</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 font-medium bg-white inline-block px-3 py-1 rounded-full border border-gray-200">
+                *O Y tem som de I (usado em nomes e palavras estrangeiras)
+            </p>
+        </header>
+
+        <div class="header-sticky mb-8 rounded-xl shadow-sm">
+            <div class="nav-row">
+                <a href="#sec-ya" class="nav-dot bg-red-400">YA</a>
+                <a href="#sec-ye" class="nav-dot bg-blue-400">YE</a>
+                <a href="#sec-yi" class="nav-dot bg-green-400">YI</a>
+                <a href="#sec-yo" class="nav-dot bg-orange-400">YO</a>
+                <a href="#sec-yu" class="nav-dot bg-purple-400">YU</a>
+            </div>
+            <div class="text-center mt-2">
+                <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-full border border-indigo-200">🎮 JOGO: Clique nas sílabas na ordem certa!</span>
+            </div>
+        </div>
+
+        <div id="content-area">
+            <!-- Conteúdo será injetado aqui via JS -->
+        </div>
+
+        <section class="mt-20 bg-white p-6 rounded-3xl border-4 border-gray-100 shadow-xl">
+            <div class="text-center mb-8">
+                <h2 class="kids-font text-3xl text-gray-700">📚 Vocabulário Completo</h2>
+                <p class="text-gray-400 text-sm">Toque no alto-falante para praticar</p>
+            </div>
+            <div id="vocab-container" class="vocab-grid"></div>
+        </section>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-12 mb-8">
+            <a href="https://espaco-liberdade.github.io/CasaBilingueKids/" class="btn-nav-main bg-indigo-600 text-white font-bold py-4 px-8 rounded-2xl text-center w-full sm:w-auto text-lg"><span>🏠</span> Voltar ao Menu Principal</a>
+        </div>
+        
+        <footer class="text-center text-gray-400 text-xs pb-4">
+            <p>&copy; 2024 Casa Bilíngue Kids - Desenvolvido por Fábio de Almeida</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- ÁUDIO GAME ENGINE ---
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+        }
+
+        function playSound(type) {
+            initAudio();
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+
+            if (type === 'plim') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.exponentialRampToValueAtTime(1760, now + 0.1);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.linearRampToValueAtTime(100, now + 0.2);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.linearRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'success') {
+                [523.25, 659.25, 783.99].forEach((freq, i) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.type = 'triangle';
+                    o.frequency.value = freq;
+                    g.gain.setValueAtTime(0.2, now + (i * 0.1));
+                    g.gain.linearRampToValueAtTime(0.001, now + 0.8 + (i * 0.1));
+                    o.start(now + (i * 0.1));
+                    o.stop(now + 1.2);
+                });
+            }
+        }
+
+        // --- DADOS COMPLETOS (YA, YE, YI, YO, YU) ---
+        const data = {
+            ya: [
+                { pt: "YA-KI-SO-BA", en: "Yakisoba", tr: "(IÁ-KI-SÔ-BÂ)", emoji: "🍜", s1: "I love yakisoba.", t1: "Eu amo yakisoba.", st1: "(/ai lâv iá-ki-sô-bÂ/)", s2: "Hot yakisoba.", t2: "Yakisoba quente.", st2: "(/hót iá-ki-sô-bÂ/)" },
+                { pt: "YA-KULT", en: "Yakult", tr: "(IÁ-KÚLT)", emoji: "🥤", s1: "Drink Yakult.", t1: "Beba Yakult.", st1: "(/drínk iá-kúlt/)", s2: "Sweet Yakult.", t2: "Yakult doce.", st2: "(/suít iá-kúlt/)" },
+                { pt: "YAS-MIN", en: "Yasmin", tr: "(IÁS-MÍN)", emoji: "👩", s1: "Hello Yasmin.", t1: "Olá Yasmin.", st1: "(/he-lôu iás-mín/)", s2: "Yasmin plays.", t2: "Yasmin brinca.", st2: "(/iás-mín plêiz/)" },
+                { pt: "YA-RA", en: "Yara", tr: "(IÁ-RÂ)", emoji: "🧜‍♀️", s1: "Yara is a mermaid.", t1: "Yara é uma sereia.", st1: "(/iá-rÂ iz ê mûr-mêid/)", s2: "Beautiful Yara.", t2: "Yara bonita.", st2: "(/biú-ti-fûl iá-rÂ/)" }
+            ],
+            ye: [
+                { pt: "YE-TI", en: "Yeti", tr: "(IÉ-TI)", emoji: "❄️", s1: "The yeti is big.", t1: "O yeti é grande.", st1: "(/dâ ié-ti iz bíg/)", s2: "Snow yeti.", t2: "Yeti da neve.", st2: "(/snôu ié-ti/)" },
+                { pt: "YES", en: "Yes", tr: "(IÉS)", emoji: "👍", s1: "Say yes.", t1: "Diga sim (yes).", st1: "(/sêi iés/)", s2: "Yes, please.", t2: "Sim, por favor.", st2: "(/iés plíz/)" },
+                { pt: "YEN", en: "Yen", tr: "(IÊN)", emoji: "💴", s1: "Japanese Yen.", t1: "Iene japonês.", st1: "(/djé-pÂ-níz iên/)", s2: "Money yen.", t2: "Dinheiro iene.", st2: "(/mÂ-ni iên/)" },
+                { pt: "YEL-LOW", en: "Yellow", tr: "(IÉ-LÔU)", emoji: "🟡", s1: "Color yellow.", t1: "Cor amarela.", st1: "(/kÂ-lôr ié-lôu/)", s2: "Yellow sun.", t2: "Sol amarelo.", st2: "(/ié-lôu sân/)" }
+            ],
+            yi: [
+                { pt: "YIN-YANG", en: "Yin Yang", tr: "(IN-IÁNG)", emoji: "☯️", s1: "Yin and Yang.", t1: "Yin e Yang.", st1: "(/in énd iáng/)", s2: "Balance symbol.", t2: "Símbolo de equilíbrio.", st2: "(/bé-lÂns sím-bÔl/)" },
+                { pt: "Y-PÊ", en: "Ype Tree", tr: "(I-PÊ)", emoji: "🌳", s1: "Yellow Ype.", t1: "Ipê amarelo.", st1: "(/ié-lôu i-pê/)", s2: "Flower tree.", t2: "Árvore florida.", st2: "(/fláu-êr trí/)" }
+            ],
+            yo: [
+                { pt: "YO-GA", en: "Yoga", tr: "(IÔ-GÂ)", emoji: "🧘‍♀️", s1: "Practice yoga.", t1: "Pratique yoga.", st1: "(/pré-tis iô-gÂ/)", s2: "Relax with yoga.", t2: "Relaxe com yoga.", st2: "(/ri-léks uíd iô-gÂ/)" },
+                { pt: "YOU-TUBE", en: "YouTube", tr: "(IU-TÚ-BI)", emoji: "▶️", s1: "Watch YouTube.", t1: "Assista YouTube.", st1: "(/uótch iu-tú-bi/)", s2: "Funny videos.", t2: "Vídeos engraçados.", st2: "(/fâ-ni ví-di-ôuz/)" },
+                { pt: "YORK-SHIRE", en: "Yorkshire", tr: "(IÓRK-SHÁIR)", emoji: "🐕", s1: "Cute Yorkshire.", t1: "Yorkshire fofo.", st1: "(/kiút iórk-sháir/)", s2: "Small dog.", t2: "Cachorro pequeno.", st2: "(/smól dóg/)" },
+                { pt: "YO-LAN-DA", en: "Yolanda", tr: "(IÔ-LÂN-DÂ)", emoji: "👩", s1: "Hi Yolanda.", t1: "Oi Yolanda.", st1: "(/hái iô-lân-dÂ/)", s2: "Yolanda sings.", t2: "Yolanda canta.", st2: "(/iô-lân-dÂ síngz/)" }
+            ],
+            yu: [
+                { pt: "YU-RI", en: "Yuri", tr: "(IÚ-RI)", emoji: "👨", s1: "My friend Yuri.", t1: "Meu amigo Yuri.", st1: "(/mai frénd iú-ri/)", s2: "Yuri runs.", t2: "Yuri corre.", st2: "(/iú-ri rânz/)" },
+                { pt: "YU-AN", en: "Yuan", tr: "(IU-ÁN)", emoji: "💴", s1: "Chinese Yuan.", t1: "Yuan chinês.", st1: "(/tchai-níz iu-án/)", s2: "Money coin.", t2: "Moeda de dinheiro.", st2: "(/mÂ-ni kóin/)" },
+                { pt: "YU-GI-OH", en: "Yu-Gi-Oh", tr: "(IU-GUI-Ô)", emoji: "🃏", s1: "Play Yu-Gi-Oh.", t1: "Jogar Yu-Gi-Oh.", st1: "(/plêi iu-gui-ô/)", s2: "Card game.", t2: "Jogo de cartas.", st2: "(/kárd guêim/)" }
+            ]
+        };
+
+        // --- RENDERIZAÇÃO ---
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        window.checkSyllable = function(btn, fullWord, correctSyllableText, cardId) {
+            const container = document.getElementById(`syllables-${cardId}`);
+            const currentIndex = parseInt(container.dataset.currentIndex);
+            const correctOrder = fullWord.split("-");
+
+            if (correctSyllableText === correctOrder[currentIndex]) {
+                playSound('plim');
+                btn.classList.add('syllable-correct');
+                container.dataset.currentIndex = currentIndex + 1;
+
+                if (currentIndex + 1 === correctOrder.length) {
+                    setTimeout(() => {
+                        playSound('success');
+                        const emojiBtn = document.getElementById(`emoji-${cardId}`);
+                        emojiBtn.classList.add('completed'); 
+                        speakSlowPT(fullWord);
+                    }, 500);
+                }
+            } else {
+                playSound('error');
+                btn.classList.add('syllable-wrong');
+                setTimeout(() => {
+                    btn.classList.remove('syllable-wrong');
+                }, 500);
+            }
+        };
+
+        function renderBlocks() {
+            const vocabContainer = document.getElementById('vocab-container');
+            let cardCounter = 0;
+
+            const sections = ['ya', 'ye', 'yi', 'yo', 'yu'];
+
+            const contentArea = document.getElementById('content-area');
+            const titles = {
+                'ya': 'Sílabas com YA', 'ye': 'Sílabas com YE', 'yi': 'Sílabas com YI', 'yo': 'Sílabas com YO', 'yu': 'Sílabas com YU'
+            };
+            const colors = {
+                'ya': 'red', 'ye': 'blue', 'yi': 'green', 'yo': 'orange', 'yu': 'purple'
+            };
+
+            sections.forEach(section => {
+                if (!data[section]) return;
+                
+                const color = colors[section] || 'gray';
+                const sectionDiv = document.createElement('section');
+                sectionDiv.id = `sec-${section}`;
+                sectionDiv.className = "mb-16 scroll-mt-32";
+                sectionDiv.innerHTML = `
+                    <div class="flex items-center gap-3 mb-6 border-b-4 border-${color}-200 pb-2">
+                        <div class="w-10 h-10 bg-${color}-500 rounded-full flex items-center justify-center text-white font-bold shadow-md text-sm">${section.toUpperCase()}</div>
+                        <h2 class="kids-font text-3xl text-${color}-600">${titles[section]}</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-${section}"></div>
+                `;
+                contentArea.appendChild(sectionDiv);
+
+                const container = document.getElementById(`grid-${section}`);
+
+                data[section].forEach(item => {
+                    cardCounter++;
+                    const cardId = `card-${cardCounter}`;
+                    const syllablesCorrect = item.pt.split("-");
+                    const syllablesToRender = syllablesCorrect.length > 1 ? shuffle(syllablesCorrect) : syllablesCorrect;
+                    
+                    let sylButtons = syllablesToRender.map(s => 
+                        `<button onclick="checkSyllable(this, '${item.pt}', '${s}', '${cardId}')" class="syllable-game-btn">${s}</button>`
+                    ).join("");
+                    
+                    const card = `
+                        <div class="card-word">
+                            <div class="p-5 flex flex-col items-center gap-4 h-full">
+                                <div id="emoji-${cardId}" onclick="speakSlowPT('${item.pt}')" class="emoji-container emoji-btn w-24 h-24 bg-gradient-to-br from-indigo-50 to-white rounded-full flex items-center justify-center text-5xl shadow-inner border border-indigo-100" title="Toque para ouvir em Português">
+                                    ${item.emoji}
+                                </div>
+                                <div class="w-full text-center flex-1 flex flex-col">
+                                    <div id="syllables-${cardId}" data-current-index="0" class="flex gap-2 mb-4 justify-center flex-wrap">${sylButtons}</div>
+                                    <div class="bg-indigo-50 rounded-xl p-3 mb-4 border border-indigo-100">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <span class="text-2xl font-bold text-indigo-700 uppercase tracking-wide font-sans">${item.en}</span>
+                                            <button onclick="speakEN('${item.en}')" class="btn-audio shadow-sm" aria-label="Ouvir em inglês">🔊</button>
+                                        </div>
+                                        <span class="transcription font-mono mt-1 block">${item.tr}</span>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-indigo-300 text-left space-y-4 mt-auto shadow-sm">
+                                        <div class="relative group">
+                                            <div class="flex justify-between items-start gap-2">
+                                                <span class="text-[13px] font-bold text-gray-800 leading-tight">${item.s1}</span>
+                                                <button onclick="speakEN('${item.s1.replace(/'/g, "\\'")}')" class="btn-audio w-6 h-6 text-[10px]" aria-label="Ouvir frase 1">🔊</button>
+                                            </div>
+                                            <span class="translation-text">${item.t1}</span>
+                                            <span class="simplified-pron mt-1 block">${item.st1}</span>
+                                        </div>
+                                        <div class="relative group border-t border-gray-200 pt-3">
+                                            <div class="flex justify-between items-start gap-2">
+                                                <span class="text-[13px] font-bold text-gray-800 leading-tight">${item.s2}</span>
+                                                <button onclick="speakEN('${item.s2.replace(/'/g, "\\'")}')" class="btn-audio w-6 h-6 text-[10px]" aria-label="Ouvir frase 2">🔊</button>
+                                            </div>
+                                            <span class="translation-text">${item.t2}</span>
+                                            <span class="simplified-pron mt-1 block">${item.st2}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                    
+                    container.innerHTML += card;
+
+                    // Adiciona ao vocabulário
+                    const vocabCard = `
+                        <div class="vocab-item">
+                            <div class="vocab-content">
+                                <span class="vocab-en">${item.en}</span>
+                                <span class="vocab-ipa">${item.tr}</span>
+                                <span class="vocab-pt">${item.pt.replace(/-/g, "")}</span>
+                            </div>
+                            <button onclick="speakEN('${item.en}')" class="btn-audio" aria-label="Ouvir ${item.en}">🔊</button>
+                        </div>
+                    `;
+                    vocabContainer.innerHTML += vocabCard;
+                });
+            });
+        }
+
+        // --- SISTEMA DE FALA ---
+        let voices = [];
+        function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        loadVoices();
+
+        function speakSlowPT(textWithHyphens) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const cleanText = textWithHyphens.replace(/-/g, "").toLowerCase();
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.8; 
+                utterance.pitch = 1.0; 
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function speakEN(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                if (voices.length === 0) loadVoices();
+                
+                const targetVoice = 
+                    voices.find(v => v.lang === 'en-US' && v.name.includes('Samantha')) || 
+                    voices.find(v => v.lang === 'en-US' && v.name.includes('Ava')) ||      
+                    voices.find(v => v.lang === 'en-US' && v.name.includes('Google US English')) || 
+                    voices.find(v => v.lang === 'en-US' && (v.name.includes('Premium') || v.name.includes('Enhanced'))) ||
+                    voices.find(v => v.lang === 'en-US'); 
+
+                if (targetVoice) { 
+                    utterance.voice = targetVoice; 
+                    utterance.lang = targetVoice.lang; 
+                } else { 
+                    utterance.lang = 'en-US'; 
+                }
+                
+                utterance.rate = 0.85; 
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        window.onload = function() {
+            renderBlocks();
+            setTimeout(loadVoices, 500);
+            document.body.addEventListener('click', function() { initAudio(); }, { once: true });
+        };
+    </script>
+</body>
+</html>
