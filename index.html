@@ -2,437 +2,1664 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sílaba Y (Jogo) - Casa Bilíngue Kids</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sílaba Y (Jogo, Sons do Y, Ilustrações Fiéis, PDF &amp; Auto-Save) - Casa Bilíngue Kids</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Configurações Globais */
-        body { font-family: 'Poppins', sans-serif; background-color: #f0f7ff; color: #333; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        /* =========================================================
+           CONFIGURAÇÕES GLOBAIS E ESTÉTICA INFANTIL PREMIUM
+           ========================================================= */
+        :root { --bg-main: #f0f7ff; --card-border: #e0e7ff; --primary: #6d28d9; }
+        html { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top left, #eef6ff 0%, #f8faff 50%, #fdf4ff 100%);
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Trava global de rolagem quando a lousa está ativa em celulares/tablets */
+        body.scroll-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
+            touch-action: none !important;
+            position: fixed; width: 100%; left: 0; right: 0;
+        }
         .kids-font { font-family: 'Fredoka', sans-serif; }
-        
-        /* Cartões */
-        .card-word { 
-            background: white; 
-            border-radius: 24px; 
-            border: 3px solid #e0e7ff; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: all 0.3s ease; 
-            height: 100%; 
-            display: flex; 
-            flex-direction: column; 
-            overflow: hidden;
-        }
-        .card-word:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: #a78bfa; }
-        
-        /* Botões de Sílaba (Interativos para o Jogo) */
-        .syllable-game-btn { 
-            background: #f3f0ff; 
-            border: 2px solid #ddd6fe; 
-            color: #6d28d9; 
-            padding: 8px 16px; 
-            border-radius: 12px; 
-            font-weight: 700; 
-            font-size: 1.3rem; 
-            cursor: pointer; 
-            font-family: 'Fredoka', sans-serif;
-            transition: all 0.2s;
-            user-select: none;
-            min-width: 45px;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .syllable-game-btn:hover { background: #e9d5ff; transform: scale(1.05); }
-        .syllable-game-btn:active { transform: scale(0.95); }
 
-        /* Estados do Jogo */
+        /* Cartões e ilustrações fiéis */
+        .card-word {
+            background: #ffffff; border-radius: 26px; border: 3px solid #e0e7ff;
+            box-shadow: 0 6px 14px rgba(30,41,59,.05);
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+            height: 100%; display: flex; flex-direction: column; overflow: hidden;
+        }
+        .card-word:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(99,102,241,.12); border-color: #a78bfa; }
+        .visual-badge { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+        .visual-badge svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(15,23,42,.12)); }
+
+        /* Botões de sílabas */
+        .syllable-game-btn {
+            background: #f5f3ff; border: 2px solid #ddd6fe; color: #5b21b6;
+            padding: 8px 13px; border-radius: 14px; font-weight: 700; font-size: 1.18rem;
+            cursor: pointer; font-family: 'Fredoka', sans-serif; transition: all .2s;
+            user-select: none; min-width: 46px; box-shadow: 0 3px 0 #ddd6fe;
+        }
+        .syllable-game-btn:hover { background: #ede9fe; transform: translateY(-2px); }
+        .syllable-game-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #ddd6fe; }
         .syllable-correct {
-            background-color: #22c55e !important;
-            border-color: #16a34a !important;
-            color: white !important;
-            transform: scale(1.1);
-            box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
-            pointer-events: none;
+            background-color: #22c55e !important; border-color: #16a34a !important;
+            box-shadow: 0 3px 0 #15803d !important; color: #ffffff !important;
+            transform: scale(1.06); pointer-events: none;
         }
-        
         .syllable-wrong {
-            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
-            background-color: #fee2e2 !important;
-            border-color: #ef4444 !important;
-            color: #b91c1c !important;
+            animation: shake .4s cubic-bezier(.36,.07,.19,.97) both;
+            background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important;
         }
-
         @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-            40%, 60% { transform: translate3d(4px, 0, 0); }
+            10%, 90% { transform: translate3d(-2px,0,0); }
+            20%, 80% { transform: translate3d(3px,0,0); }
+            30%, 50%, 70% { transform: translate3d(-5px,0,0); }
+            40%, 60% { transform: translate3d(5px,0,0); }
         }
+        @keyframes popIn { 0% { transform: scale(.75); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+        .animate-pop { animation: popIn .3s ease-out forwards; }
 
-        /* Botão Imagem */
-        .emoji-container { position: relative; }
-        .emoji-btn { cursor: pointer; transition: transform 0.2s; -webkit-tap-highlight-color: transparent; }
-        .emoji-btn.completed { animation: pulse-green 1s infinite; }
+        .emoji-btn { cursor: pointer; transition: transform .2s; }
+        .emoji-btn:active { transform: scale(.92); }
+        .emoji-btn.completed { animation: pulse-green 1.2s infinite; border-color: #22c55e !important; }
         @keyframes pulse-green {
-            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(34,197,94,.65); }
+            70% { box-shadow: 0 0 0 12px rgba(34,197,94,0); }
+            100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
         }
 
-        /* Botões de Áudio */
-        .btn-audio { 
-            background: #e0f2fe; color: #0284c7; width: 32px; height: 32px; border-radius: 50%; 
-            display: inline-flex; align-items: center; justify-content: center; cursor: pointer; 
-            border: 1px solid #bae6fd; transition: background 0.2s; flex-shrink: 0;
-            -webkit-tap-highlight-color: transparent;
+        /* Botões de áudio e tipografia */
+        .btn-audio {
+            background: #e0f2fe; color: #0284c7; width: 34px; height: 34px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+            border: 1.5px solid #bae6fd; transition: all .2s; flex-shrink: 0;
         }
-        .btn-audio:hover { background: #0ea5e9; color: white; }
-        
-        /* Tipografia */
-        .transcription { color: #ea580c; font-weight: 600; font-size: 0.85rem; }
-        .translation-text { color: #64748b; font-size: 0.8rem; font-weight: 500; display: block; margin-top: 2px; }
-        .simplified-pron { color: #7c3aed; font-size: 0.75rem; font-style: italic; opacity: 0.9; }
+        .btn-audio:hover { background: #0ea5e9; color: #ffffff; transform: scale(1.08); }
+        .btn-audio.speaking { background: #0284c7; color: #ffffff; animation: pulse-blue .8s infinite; }
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(14,165,233,.6); }
+            70% { box-shadow: 0 0 0 8px rgba(14,165,233,0); }
+            100% { box-shadow: 0 0 0 0 rgba(14,165,233,0); }
+        }
+        .transcription { color: #ea580c; font-weight: 600; font-size: .9rem; }
+        .translation-text { color: #475569; font-size: .85rem; font-weight: 500; display: block; margin-top: 2px; }
+        .simplified-pron { color: #7c3aed; font-size: .8rem; font-style: italic; opacity: .9; }
 
-        /* Navegação */
-        .header-sticky { position: sticky; top: 0; z-index: 50; background: rgba(240, 247, 255, 0.98); backdrop-filter: blur(12px); padding: 5px 0; border-bottom: 1px solid #e0e7ff; }
-        .nav-row { display: flex; justify-content: center; gap: 6px; padding: 4px; flex-wrap: wrap; }
-        .nav-dot { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; font-weight: bold; font-family: 'Fredoka', sans-serif; text-decoration: none; transition: transform 0.2s; font-size: 1rem; }
-        .nav-dot:hover { transform: scale(1.15); }
-        .nav-label { width: 100%; text-align: center; font-size: 0.7rem; color: #64748b; font-weight: 600; margin-top: 2px; text-transform: uppercase; letter-spacing: 1px; }
+        /* Barra sticky de navegação */
+        .header-sticky {
+            position: sticky; top: 0; z-index: 45;
+            background: rgba(240,247,255,.96); backdrop-filter: blur(12px);
+            padding: 8px 10px; border-bottom: 2px solid #e0e7ff;
+            box-shadow: 0 4px 12px rgba(0,0,0,.04);
+        }
+        .nav-group-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #64748b; }
+        .nav-dot {
+            min-width: 44px; height: 44px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 999px; color: #ffffff; font-weight: 700; font-size: .85rem;
+            font-family: 'Fredoka', sans-serif; text-decoration: none;
+            transition: transform .2s; box-shadow: 0 3px 0 rgba(0,0,0,.18);
+        }
+        .nav-dot:hover { transform: scale(1.12); }
 
-        /* Vocab Grid */
+        /* Desafios e palavras extras */
+        .challenge-strip { background: #ffffff; border: 3px solid #e0e7ff; border-radius: 24px; padding: 18px; margin-top: 28px; box-shadow: 0 6px 18px rgba(99,102,241,.07); }
+        .bonus-writing-box { background: linear-gradient(135deg,#faf5ff 0%,#eff6ff 100%); border: 2px dashed #c4b5fd; border-radius: 18px; padding: 12px 14px; margin-top: 14px; }
+        .bonus-word-chip {
+            display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 2px solid #ddd6fe;
+            border-radius: 999px; padding: 5px 12px; font-family: 'Fredoka', sans-serif; font-size: .85rem;
+            font-weight: 600; color: #5b21b6; cursor: pointer; transition: all .2s;
+            box-shadow: 0 2px 4px rgba(109,40,217,.08);
+        }
+        .bonus-word-chip:hover { background: #f5f3ff; border-color: #8b5cf6; transform: translateY(-1px); }
+        .challenge-btn {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+            padding: 12px 10px; border-radius: 18px; border: 2.5px solid transparent;
+            font-family: 'Fredoka', sans-serif; font-weight: 600; cursor: pointer; transition: all .2s;
+            position: relative; text-align: center; box-shadow: 0 4px 0 rgba(0,0,0,.12);
+        }
+        .challenge-btn:hover { transform: translateY(-2px); }
+        .challenge-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(0,0,0,.12); }
+        .challenge-btn.active-challenge { outline: 3px solid #6366f1; outline-offset: 2px; }
+        .challenge-btn.done-badge::after { content: '⭐'; position: absolute; top: -8px; right: -6px; font-size: 1.15rem; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+        .match-card {
+            background: #ffffff; border: 2.5px solid #cbd5e1; border-radius: 16px; padding: 12px 14px;
+            cursor: pointer; font-family: 'Fredoka', sans-serif; font-weight: 600; transition: all .2s;
+            display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 66px; user-select: none;
+        }
+        .match-card:hover { border-color: #818cf8; background: #eef2ff; }
+        .match-card.selected { border-color: #4f46e5; background: #e0e7ff; transform: scale(1.03); box-shadow: 0 0 0 3px rgba(79,70,229,.25); }
+        .match-card.matched { border-color: #16a34a; background: #dcfce7; color: #166534; pointer-events: none; }
+        .match-card.wrong { animation: shake .4s ease; border-color: #ef4444; background: #fee2e2; }
+
+        /* Lousa interativa */
+        .board-wrapper { background: #ffffff; border-radius: 26px; border: 3px dashed #cbd5e1; padding: 16px; margin-top: 24px; transition: all .25s; position: relative; }
+        .board-wrapper.board-locked { border: 4px solid #6366f1; box-shadow: 0 0 0 6px rgba(99,102,241,.18), 0 18px 36px rgba(30,41,59,.14); z-index: 60; }
+        .board-stage {
+            position: relative; width: 100%; height: 350px; background: #ffffff; border-radius: 18px;
+            border: 2px solid #e2e8f0; overflow: hidden; touch-action: none !important;
+            user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+        }
+        @media (min-width: 768px) { .board-stage { height: 400px; } }
+        .board-stage.lined-paper {
+            background-image: linear-gradient(to bottom, transparent 47px, #dbeafe 48px, transparent 49px),
+                              linear-gradient(to bottom, transparent 23px, #f1f5f9 24px, transparent 25px);
+            background-size: 100% 48px;
+        }
+        .board-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none !important; cursor: crosshair; z-index: 2; }
+        .print-canvas-img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 2; pointer-events: none; }
+        .board-trace-guide {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            pointer-events: none; z-index: 1; font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2rem, 6.8vw, 4.6rem); font-weight: 700; letter-spacing: .1em;
+            color: rgba(148,163,184,.28); text-transform: uppercase; user-select: none; text-align: center; padding: 0 12px;
+        }
+        .board-items-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+        .draggable-tile {
+            position: absolute; pointer-events: auto; touch-action: none !important;
+            user-select: none; -webkit-user-select: none; cursor: grab;
+            display: flex; align-items: center; justify-content: center; transition: transform .12s, box-shadow .12s;
+        }
+        .draggable-tile:active, .draggable-tile.dragging { cursor: grabbing; transform: scale(1.14) !important; z-index: 99 !important; filter: drop-shadow(0 10px 14px rgba(0,0,0,.22)); }
+        .letter-magnet {
+            min-width: 50px; height: 54px; padding: 0 12px; border-radius: 14px;
+            font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.55rem; color: #ffffff;
+            border: 3px solid rgba(255,255,255,.85); box-shadow: 0 5px 0 rgba(0,0,0,.2), 0 6px 12px rgba(0,0,0,.12);
+        }
+        .shape-magnet { width: 72px; height: 72px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.16)); }
+        .tile-delete-btn {
+            position: absolute; top: -10px; right: -10px; width: 24px; height: 24px; border-radius: 50%;
+            background: #ef4444; color: #ffffff; font-size: 13px; font-weight: 800; border: 2px solid #ffffff;
+            display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,.25);
+        }
+        .draggable-tile.selected-tile .tile-delete-btn { display: flex; }
+        .draggable-tile.selected-tile { outline: 3px dashed #6366f1; outline-offset: 4px; border-radius: 16px; }
+
+        /* Botões flutuantes e dock */
+        .floating-actions-group { position: fixed; bottom: 18px; right: 16px; z-index: 90; display: flex; align-items: center; gap: 10px; }
+        .floating-pdf-fab, .floating-fab {
+            display: flex; align-items: center; gap: 7px; color: #ffffff; font-family: 'Fredoka', sans-serif;
+            font-weight: 700; padding: 13px 18px; border-radius: 999px; border: 3px solid #ffffff;
+            cursor: pointer; transition: transform .2s, box-shadow .2s;
+        }
+        .floating-pdf-fab { background: linear-gradient(135deg,#059669,#10b981); font-size: .98rem; box-shadow: 0 10px 24px rgba(5,150,105,.38); }
+        .floating-fab { background: linear-gradient(135deg,#7c3aed,#ec4899); font-size: 1rem; box-shadow: 0 10px 25px rgba(124,58,237,.42); }
+        .floating-pdf-fab:hover, .floating-fab:hover { transform: scale(1.06); }
+        .floating-pdf-fab:active, .floating-fab:active { transform: scale(.95); }
+        .floating-dock {
+            position: fixed; bottom: 84px; right: 14px; left: 14px; max-width: 680px; margin: 0 auto; z-index: 88;
+            background: rgba(255,255,255,.98); backdrop-filter: blur(14px); border: 3px solid #c4b5fd;
+            border-radius: 26px; box-shadow: 0 20px 50px rgba(15,23,42,.24); padding: 14px;
+            transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .22s ease; transform-origin: bottom right;
+        }
+        .floating-dock.dock-hidden { transform: translateY(24px) scale(.92); opacity: 0; pointer-events: none; }
+
+        .lock-top-banner {
+            position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 95;
+            background: #4f46e5; color: #ffffff; padding: 8px 16px; border-radius: 999px; border: 2px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(79,70,229,.45); display: none; align-items: center; gap: 10px;
+            font-family: 'Fredoka', sans-serif; font-size: .95rem; white-space: nowrap;
+        }
+        .lock-top-banner.visible { display: flex; animation: popIn .25s ease-out; }
+        .custom-modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,.58); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+        .custom-modal-backdrop.open { display: flex; }
+        .autosave-badge { transition: all .25s; }
+        .autosave-badge.saving-pulse { transform: scale(1.06); background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534 !important; }
+        .kbd-letter-btn {
+            font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.05rem; color: #ffffff;
+            min-width: 38px; height: 40px; padding: 0 8px; border-radius: 11px;
+            border: 2px solid rgba(255,255,255,.65); box-shadow: 0 3px 0 rgba(0,0,0,.18);
+            cursor: pointer; transition: transform .12s; user-select: none; touch-action: manipulation;
+        }
+        .kbd-letter-btn:active { transform: scale(.9); }
+        .color-swatch { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,.2); cursor: pointer; transition: transform .15s; }
+        .color-swatch.active-swatch { transform: scale(1.22); outline: 3px solid #4f46e5; }
+        .toast-pill {
+            position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 100;
+            background: #1e293b; color: #ffffff; padding: 10px 20px; border-radius: 999px;
+            font-family: 'Fredoka', sans-serif; font-size: .95rem; box-shadow: 0 10px 24px rgba(0,0,0,.22);
+            opacity: 0; pointer-events: none; transition: all .25s;
+        }
+        .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
         .vocab-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        @media (min-width: 768px) { .vocab-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 1024px) { .vocab-grid { grid-template-columns: repeat(3, 1fr); } }
-        .vocab-item { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
-        .vocab-content { flex: 1; display: flex; flex-direction: column; }
-        .vocab-en { font-family: 'Inter', sans-serif; font-weight: 700; color: #1e293b; font-size: 1rem; }
-        .vocab-pt { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 600; margin-top: 2px; }
-        .vocab-ipa { font-family: 'Courier New', monospace; color: #f59e0b; font-size: 0.8rem; margin-top: 2px; }
-        
-        .btn-nav-main { transition: all 0.3s; box-shadow: 0 4px 0 rgba(0,0,0,0.1); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-        .btn-nav-main:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.1); }
+        @media (min-width: 768px) { .vocab-grid { grid-template-columns: repeat(2,1fr); } }
+        @media (min-width: 1024px) { .vocab-grid { grid-template-columns: repeat(3,1fr); } }
+        .vocab-item { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; transition: border-color .2s; }
+        .vocab-item:hover { border-color: #a5b4fc; }
+        .btn-nav-main { transition: all .25s; box-shadow: 0 4px 0 rgba(0,0,0,.14); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-nav-main:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,.14); }
+        .print-only-header { display: none; }
+
+        /* Exportação PDF */
+        @page { size: A4 portrait; margin: 10mm; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+            body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; position: static !important; overflow: visible !important; }
+            .no-print, .floating-actions-group, .floating-dock, .lock-top-banner, .toast-pill, .header-sticky, .btn-audio, .tile-delete-btn, .custom-modal-backdrop { display: none !important; }
+            .print-only-header { display: flex !important; justify-content: space-between; align-items: center; border: 2px solid #c7d2fe; background: #eef2ff !important; border-radius: 16px; padding: 10px 16px; margin-bottom: 16px; font-size: 12px; }
+            .card-word, .board-wrapper, .challenge-strip, .vocab-item { break-inside: avoid !important; page-break-inside: avoid !important; box-shadow: none !important; }
+            section { margin-bottom: 24px !important; }
+            .cards-print-grid { display: grid !important; grid-template-columns: repeat(3,1fr) !important; gap: 10px !important; }
+            .card-word { border-width: 2px !important; border-radius: 16px !important; }
+            .card-word > div { padding: 10px !important; gap: 8px !important; }
+            .emoji-btn { width: 64px !important; height: 64px !important; font-size: 2rem !important; animation: none !important; }
+            .syllable-game-btn { padding: 4px 8px !important; font-size: .95rem !important; min-width: 34px !important; box-shadow: none !important; }
+            .board-canvas { display: none !important; }
+            .print-canvas-img { display: block !important; }
+            .board-wrapper { border: 2px solid #94a3b8 !important; padding: 12px !important; margin-top: 14px !important; }
+            .board-stage { height: 300px !important; border: 1.5px solid #cbd5e1 !important; }
+            .draggable-tile.selected-tile { outline: none !important; }
+            .vocab-grid { grid-template-columns: repeat(3,1fr) !important; gap: 8px !important; }
+        }
     </style>
 </head>
-<body class="p-3 md:p-6 pb-20">
+<body class="p-3 md:p-6 pb-32">
+
+    <!-- Banner de desbloqueio da lousa -->
+    <div id="lock-top-banner" class="lock-top-banner no-print" role="status" aria-live="polite">
+        <span>🔒 Tela travada na Lousa <strong id="locked-board-name">YA</strong></span>
+        <button onclick="unlockPageScroll()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1 rounded-full text-sm shadow transition">🔓 Destravar Página</button>
+    </div>
+
+    <!-- Notificações rápidas -->
+    <div id="toast-pill" class="toast-pill no-print" role="alert"></div>
+
+    <!-- Modal seguro de confirmação para Apagar Tudo -->
+    <div id="reset-all-modal" class="custom-modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+        <div class="bg-white rounded-3xl border-4 border-rose-200 shadow-2xl max-w-md w-full p-6 text-center animate-pop space-y-4">
+            <div class="w-16 h-16 mx-auto bg-rose-100 text-rose-600 rounded-full flex items-center justify-center text-4xl">🧹</div>
+            <h3 id="reset-modal-title" class="kids-font text-2xl text-slate-800">Apagar Anotações Salvas?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Tudo o que o aluninho fez fica salvo automaticamente no navegador. Escolha se quer limpar apenas as lousas ou zerar toda a atividade da <strong>Letra Y</strong>:
+            </p>
+            <div class="flex flex-col gap-2.5 pt-1">
+                <button onclick="executeResetBoardsOnly()" class="w-full bg-amber-100 hover:bg-amber-200 text-amber-900 kids-font font-bold py-3 px-4 rounded-2xl border-2 border-amber-300 transition active:scale-95">📝 Limpar Só Desenhos &amp; Letras das Lousas</button>
+                <button onclick="executeResetEverything()" class="w-full bg-rose-600 hover:bg-rose-700 text-white kids-font font-bold py-3 px-4 rounded-2xl shadow-md transition active:scale-95">🗑️ Apagar Tudo (Lousas + Sílabas + Desafios)</button>
+                <button onclick="closeResetModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 kids-font font-bold py-2.5 px-4 rounded-2xl transition">Cancelar — Manter Salvo</button>
+            </div>
+        </div>
+    </div>
 
     <div class="max-w-7xl mx-auto">
         <!-- Navegação Topo -->
-        <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
-            <a href="https://espaco-liberdade.github.io/CasaBilingueKids/" class="btn-nav-main bg-indigo-600 text-white font-bold py-3 px-8 rounded-full text-center w-full sm:w-auto"><span>🏠</span> Voltar ao Menu</a>
-            <a href="https://espaco-liberdade.github.io/silabasbilingue/" class="btn-nav-main bg-orange-500 text-white font-bold py-3 px-8 rounded-full text-center w-full sm:w-auto"><span>🔤</span> Menu Sílabas</a>
+        <div class="flex flex-col sm:flex-row justify-center gap-3 mb-6 no-print">
+            <a href="https://espaco-liberdade.github.io/CasaBilingueKids/" class="btn-nav-main bg-indigo-600 text-white font-bold py-3 px-6 rounded-full text-center w-full sm:w-auto"><span>🏠</span> Voltar ao Menu</a>
+            <a href="https://espaco-liberdade.github.io/silabasbilingue/" class="btn-nav-main bg-orange-500 text-white font-bold py-3 px-6 rounded-full text-center w-full sm:w-auto"><span>🔤</span> Menu Sílabas</a>
+            <button onclick="prepareAndSavePDF()" class="btn-nav-main bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-full text-center w-full sm:w-auto cursor-pointer"><span>📄</span> Salvar PDF</button>
+            <button onclick="openResetModal()" class="btn-nav-main bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-6 rounded-full text-center w-full sm:w-auto cursor-pointer" title="Zerar todas as anotações salvas"><span>🧹</span> Apagar Tudo</button>
         </div>
 
-        <header class="text-center mb-6">
-            <h1 class="kids-font text-4xl md:text-5xl text-purple-600 mb-2 drop-shadow-sm">CASA BILÍNGUE KIDS</h1>
-            <p class="text-orange-500 font-semibold italic text-sm md:text-base">O jeito mais natural de criar um pequeno bilíngue</p>
-            <div class="inline-block bg-yellow-400 px-6 py-2 rounded-full mt-4 shadow-md transform rotate-1">
-                <span class="kids-font text-xl text-white tracking-wide">Módulo: Letra Y</span>
+        <!-- Cabeçalho exclusivo do PDF -->
+        <div class="print-only-header">
+            <div>
+                <strong class="kids-font text-purple-700 text-base">CASA BILÍNGUE KIDS — Caderno da Letra Y (YA, YE, YI, YO, YU &amp; Y Final)</strong>
+                <div class="text-slate-600">Aluninho(a): <strong id="print-student-name">___________________________________</strong></div>
             </div>
-            <p class="text-xs text-gray-500 mt-2 font-medium bg-white inline-block px-3 py-1 rounded-full border border-gray-200">
-                *O Y tem som de I (usado em nomes e palavras estrangeiras)
-            </p>
+            <div class="text-right text-slate-600">
+                <div>Data: <strong id="print-date"></strong></div>
+                <div>Progresso: <strong id="print-stars-summary">0 / 30 Desafios ⭐</strong></div>
+            </div>
+        </div>
+
+        <!-- Cabeçalho Principal -->
+        <header class="text-center mb-6">
+            <h1 class="kids-font text-4xl md:text-5xl text-purple-700 mb-1 drop-shadow-sm">CASA BILÍNGUE KIDS</h1>
+            <p class="text-orange-500 font-semibold italic text-sm md:text-base">O jeito mais natural de criar um pequeno bilíngue</p>
+            <div class="flex flex-wrap justify-center items-center gap-3 mt-4">
+                <div class="inline-block bg-gradient-to-r from-amber-400 to-orange-400 px-6 py-2 rounded-full shadow-md">
+                    <span class="kids-font text-lg md:text-xl text-white tracking-wide">Módulo: Letra Y • Ilustrações Fiéis &amp; Gramática 100%</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-white border-2 border-amber-300 px-4 py-2 rounded-full shadow-sm">
+                    <span class="text-xl">⭐</span>
+                    <span class="kids-font font-bold text-amber-600" id="stars-counter">0 / 30 Desafios</span>
+                </div>
+                <div id="autosave-badge" class="autosave-badge inline-flex items-center gap-1.5 bg-white border-2 border-emerald-200 text-emerald-700 px-3.5 py-2 rounded-full shadow-sm text-xs font-bold no-print">
+                    <span>💾</span><span id="autosave-text">Salvo no navegador</span>
+                </div>
+            </div>
+
+            <!-- Nota pedagógica especial do Y -->
+            <div class="mt-3 flex justify-center">
+                <span class="inline-flex items-center gap-2 bg-amber-50 border-2 border-amber-200 text-amber-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm">
+                    <span>💡</span>
+                    <span>Dica Bilíngue: O <strong>Y</strong> (ípsilon) tem som de <strong>I</strong> — aparece em nomes, palavras do dia a dia (Yakisoba, Yoga, Buggy) e no inglês!</span>
+                </span>
+            </div>
+
+            <!-- Nome do Aluninho -->
+            <div class="mt-4 flex justify-center no-print">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-white border-2 border-indigo-100 rounded-full px-4 py-2 shadow-sm">
+                    <span class="text-sm font-bold text-indigo-700 kids-font">👧👦 Nome do Aluninho:</span>
+                    <input id="student-name-input" type="text" oninput="saveStudentName(this.value)" placeholder="Digite o nome para sair no PDF..." class="text-sm font-semibold text-slate-700 bg-indigo-50/70 rounded-full px-3.5 py-1 outline-none focus:ring-2 focus:ring-indigo-400 w-56 sm:w-64" />
+                    <button onclick="prepareAndSavePDF()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-xs px-3 py-1.5 rounded-full transition">📄 Salvar PDF</button>
+                    <button onclick="openResetModal()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs px-3 py-1.5 rounded-full transition">🧹 Apagar Tudo</button>
+                </div>
+            </div>
         </header>
 
-        <div class="header-sticky mb-8 rounded-xl shadow-sm">
-            <div class="nav-row">
-                <a href="#sec-ya" class="nav-dot bg-red-400">YA</a>
-                <a href="#sec-ye" class="nav-dot bg-blue-400">YE</a>
-                <a href="#sec-yi" class="nav-dot bg-green-400">YI</a>
-                <a href="#sec-yo" class="nav-dot bg-orange-400">YO</a>
-                <a href="#sec-yu" class="nav-dot bg-purple-400">YU</a>
-            </div>
-            <div class="text-center mt-2">
-                <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-full border border-indigo-200">🎮 JOGO: Clique nas sílabas na ordem certa!</span>
+        <!-- Barra Sticky: Navegação das 6 sessões + Controles de Voz -->
+        <div class="header-sticky mb-8 rounded-2xl no-print">
+            <nav class="flex flex-col gap-1.5 py-0.5 px-1">
+                <div class="flex items-center justify-center gap-2 md:gap-3 flex-wrap">
+                    <span class="nav-group-label">Sílabas com Y:</span>
+                    <a href="#sec-ya" class="nav-dot bg-red-500" onclick="unlockPageScroll()">YA</a>
+                    <a href="#sec-ye" class="nav-dot bg-blue-500" onclick="unlockPageScroll()">YE</a>
+                    <a href="#sec-yi" class="nav-dot bg-green-500 text-xs" onclick="unlockPageScroll()">YI / Y=I</a>
+                    <a href="#sec-yo" class="nav-dot bg-orange-500" onclick="unlockPageScroll()">YO</a>
+                    <a href="#sec-yu" class="nav-dot bg-purple-500" onclick="unlockPageScroll()">YU</a>
+                    <span class="nav-group-label ml-1">No Final:</span>
+                    <a href="#sec-y_end" class="nav-dot bg-teal-600 text-xs" onclick="unlockPageScroll()">Y FINAL</a>
+                </div>
+            </nav>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-2 pt-2 border-t border-indigo-100 text-xs">
+                <span class="font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                    🎨 Cartões só com figuras fiéis • Nomes próprios &amp; extras nos Desafios &amp; Lousa!
+                </span>
+                <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-sky-200 shadow-sm">
+                    <span class="font-bold text-sky-700">🇺🇸 Voz EN:</span>
+                    <select id="en-voice-select" onchange="onVoiceSelectChange()" class="bg-transparent text-slate-700 font-semibold outline-none max-w-[150px] cursor-pointer">
+                        <option value="">Automática (Melhor)</option>
+                    </select>
+                    <button onclick="testEnglishVoice()" class="bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold px-2 py-0.5 rounded-full transition">🔊 Testar</button>
+                </div>
+                <button id="speed-toggle-btn" onclick="toggleSpeechSpeed()" class="bg-white hover:bg-purple-50 text-purple-700 font-bold px-3 py-1 rounded-full border border-purple-200 shadow-sm transition">🐰 Modo: Normal</button>
             </div>
         </div>
 
-        <div id="content-area">
-            <!-- Conteúdo será injetado aqui via JS -->
-        </div>
+        <!-- Conteúdo dinâmico das 6 sessões -->
+        <div id="content-area"></div>
 
-        <section class="mt-20 bg-white p-6 rounded-3xl border-4 border-gray-100 shadow-xl">
+        <!-- Resumo do Vocabulário -->
+        <section class="mt-20 bg-white p-6 rounded-3xl border-4 border-indigo-50 shadow-xl">
             <div class="text-center mb-8">
-                <h2 class="kids-font text-3xl text-gray-700">📚 Vocabulário Completo</h2>
-                <p class="text-gray-400 text-sm">Toque no alto-falante para praticar</p>
+                <h2 class="kids-font text-3xl text-slate-700">📚 Resumo do Vocabulário — Letra Y</h2>
+                <p class="text-slate-400 text-sm">Palavras concretas com figuras fiéis + nomes próprios e palavras extras nos desafios</p>
             </div>
             <div id="vocab-container" class="vocab-grid"></div>
         </section>
 
-        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-12 mb-8">
+        <!-- Rodapé e botões finais -->
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-12 mb-8 no-print">
             <a href="https://espaco-liberdade.github.io/CasaBilingueKids/" class="btn-nav-main bg-indigo-600 text-white font-bold py-4 px-8 rounded-2xl text-center w-full sm:w-auto text-lg"><span>🏠</span> Voltar ao Menu Principal</a>
+            <a href="https://espaco-liberdade.github.io/silabasbilingue/" class="btn-nav-main bg-orange-500 text-white font-bold py-4 px-8 rounded-2xl text-center w-full sm:w-auto text-lg"><span>🔤</span> Menu Sílabas</a>
+            <button onclick="prepareAndSavePDF()" class="btn-nav-main bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-2xl text-center w-full sm:w-auto text-lg cursor-pointer"><span>📄</span> Salvar Tudo em PDF</button>
+            <button onclick="openResetModal()" class="btn-nav-main bg-rose-500 hover:bg-rose-600 text-white font-bold py-4 px-8 rounded-2xl text-center w-full sm:w-auto text-lg cursor-pointer"><span>🧹</span> Apagar Tudo e Zerar</button>
         </div>
-        
-        <footer class="text-center text-gray-400 text-xs pb-4">
-            <p>&copy; 2024 Casa Bilíngue Kids - Desenvolvido por Fábio de Almeida</p>
+
+        <footer class="text-center text-slate-400 text-xs pb-6">
+            <p>&copy; Casa Bilíngue Kids — Alfabetização Bilíngue com Ilustrações Fiéis e Separação Silábica Oficial (PT-BR)</p>
         </footer>
     </div>
 
+    <!-- Botões flutuantes -->
+    <div class="floating-actions-group no-print">
+        <button id="fab-pdf" onclick="prepareAndSavePDF()" class="floating-pdf-fab" aria-label="Salvar PDF">
+            <span class="text-xl">📄</span><span class="hidden sm:inline">Salvar PDF</span>
+        </button>
+        <button id="fab-tools" onclick="toggleToolDock()" class="floating-fab" aria-label="Abrir ferramentas da lousa">
+            <span class="text-2xl">🎨</span><span id="fab-label">Ferramentas</span>
+        </button>
+    </div>
+
+    <!-- Caixa Mágica (Dock flutuante) -->
+    <div id="floating-dock" class="floating-dock dock-hidden no-print" role="dialog" aria-label="Barra de ferramentas criativa">
+        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-purple-100">
+            <div class="flex items-center gap-2">
+                <span class="kids-font font-bold text-purple-700 text-base">🧰 Caixa Mágica</span>
+                <span id="dock-active-board-pill" class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">Lousa: YA</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button onclick="openResetModal()" class="text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded-full">🧹 Zerar</button>
+                <button onclick="prepareAndSavePDF()" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-full shadow-sm">📄 PDF</button>
+                <button id="dock-lock-btn" onclick="toggleActiveBoardLock()" class="text-xs font-bold bg-indigo-600 text-white px-3 py-1 rounded-full shadow-sm">🔒 Travar Tela</button>
+                <button onclick="toggleToolDock(false)" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+            <button onclick="switchDockTab('draw')" id="tab-btn-draw" class="kids-font py-2 px-2 rounded-xl text-sm font-bold bg-purple-600 text-white shadow-sm transition">✏️ Caneta &amp; Cores</button>
+            <button onclick="switchDockTab('shapes')" id="tab-btn-shapes" class="kids-font py-2 px-2 rounded-xl text-sm font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 transition">🔷 Formas</button>
+            <button onclick="switchDockTab('letters')" id="tab-btn-letters" class="kids-font py-2 px-2 rounded-xl text-sm font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 transition">🔤 Caça-Letras</button>
+        </div>
+
+        <div id="dock-tab-draw" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="setTool('pen')" id="tool-pen" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm">✏️ Caneta</button>
+                    <button onclick="setTool('marker')" id="tool-marker" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">🖍️ Pincel</button>
+                    <button onclick="setTool('eraser')" id="tool-eraser" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">🧽 Borracha</button>
+                    <button onclick="setTool('move')" id="tool-move" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">🖐️ Mover Peças</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="undoBoard()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200">↩️ Desfazer</button>
+                    <button onclick="clearActiveBoard()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-red-100 text-red-700 hover:bg-red-200">🗑️ Limpar</button>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl">
+                <span class="text-xs font-bold text-slate-500">Traço:</span>
+                <button onclick="setBrushSize(4)" id="size-4" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200">Fino</button>
+                <button onclick="setBrushSize(8)" id="size-8" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600">Médio</button>
+                <button onclick="setBrushSize(16)" id="size-16" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200">Grosso</button>
+                <button onclick="toggleLinedPaper()" class="ml-auto px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200">📏 Linhas</button>
+            </div>
+            <div class="flex items-center justify-center gap-2.5 flex-wrap py-1" id="color-palette"></div>
+        </div>
+
+        <div id="dock-tab-shapes" class="hidden space-y-2">
+            <p class="text-xs text-center text-slate-500 font-medium">Toque em uma forma para colocá-la na lousa e arraste onde quiser!</p>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="shapes-palette"></div>
+            <div class="flex items-center justify-center gap-2 pt-1 flex-wrap" id="shapes-color-palette"></div>
+        </div>
+
+        <div id="dock-tab-letters" class="hidden space-y-2 max-h-[250px] overflow-y-auto pr-1" style="touch-action: pan-y;">
+            <p class="text-xs text-center text-slate-500 font-medium">Toque nas sílabas ou letras coloridas para montar palavras na lousa!</p>
+            <div>
+                <div class="text-[11px] font-bold uppercase text-indigo-500 mb-1">Sílabas da Família Y &amp; Y Final:</div>
+                <div class="flex flex-wrap gap-1.5" id="kbd-syllables"></div>
+            </div>
+            <div>
+                <div class="text-[11px] font-bold uppercase text-purple-500 mb-1">Alfabeto &amp; Acentos (Caça-Letras):</div>
+                <div class="flex flex-wrap gap-1.5" id="kbd-alphabet"></div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // --- ÁUDIO GAME ENGINE ---
-        let audioCtx = null;
+        /* =====================================================================
+           1. ILUSTRAÇÕES VETORIAIS FIÉIS (22 SVGs SOB MEDIDA PARA A LETRA Y)
+           Desenhadas sob medida para que cada palavra da Letra Y tenha uma
+           imagem infantil nítida, colorida e 100% fiel ao significado:
+           Yakisoba, Sereia Yara do folclore brasileiro, Yak (iaque peludo),
+           Yeti fofinho da neve, Moeda/Cédula Yen, Sol & Tinta Yellow, Yin-Yang,
+           Carretel de Nylon, Buggy de praia, Bola de Rugby, Yoga no tapete,
+           Ioiô (Yo-Yo), Cachorrinho Yorkshire com lacinho, Moeda Yuan, Planta
+           Yuca, Quimono Yukata, Cowboy, Borrifador Spray, Hóquei no gelo,
+           Parquinho Playground, Bonde Trolley e Balsa Ferry!
+           ===================================================================== */
+        const svgWrap = (bg, inner) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="${bg}"/>${inner}</svg>`;
+
+        const CUSTOM_SVGS = {
+            yakisoba: svgWrap('#fef2f2', `<path d="M16,52 H84 C82,74 68,84 50,84 C32,84 18,74 16,52 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.8"/><path d="M22,52 C26,38 74,38 78,52 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.2"/><path d="M26,48 Q38,42 50,48 T74,48 M30,52 Q44,46 58,52" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/><circle cx="34" cy="46" r="4.5" fill="#16a34a"/><circle cx="62" cy="45" r="4.5" fill="#16a34a"/><rect x="46" y="42" width="7" height="5" rx="2" fill="#f97316"/><line x1="48" y1="44" x2="80" y2="20" stroke="#78350f" stroke-width="3.6" stroke-linecap="round"/><line x1="56" y1="46" x2="84" y2="28" stroke="#78350f" stroke-width="3.6" stroke-linecap="round"/>`),
+            yara: svgWrap('#e0f2fe', `<path d="M6,68 Q50,60 94,68 V94 H6 Z" fill="#38bdf8"/><path d="M36,34 C32,52 28,62 24,68 H74 C70,62 66,52 62,34 Z" fill="#1e293b"/><circle cx="50" cy="34" r="14" fill="#fdba74" stroke="#9a3412" stroke-width="2.2"/><path d="M36,32 C38,16 62,16 64,32 C56,24 44,24 36,32 Z" fill="#1e293b"/><circle cx="61" cy="24" r="5" fill="#f472b6" stroke="#be185d" stroke-width="1.6"/><circle cx="61" cy="24" r="1.8" fill="#fde047"/><circle cx="45" cy="34" r="2" fill="#1e293b"/><circle cx="55" cy="34" r="2" fill="#1e293b"/><path d="M46,41 Q50,45 54,41" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/><path d="M40,48 H60 L64,72 C64,80 56,84 48,84 L38,76 Z" fill="#10b981" stroke="#065f46" stroke-width="2.4" stroke-linejoin="round"/><polygon points="38,76 22,68 26,84" fill="#34d399" stroke="#065f46" stroke-width="2.2" stroke-linejoin="round"/>`),
+            yak: svgWrap('#fef3c7', `<path d="M22,36 C12,24 22,12 32,20 M78,36 C88,24 78,12 68,20" fill="none" stroke="#fef3c7" stroke-width="6.5" stroke-linecap="round"/><path d="M22,36 C12,24 22,12 32,20 M78,36 C88,24 78,12 68,20" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="50" cy="54" rx="28" ry="26" fill="#5c2d16" stroke="#2d1206" stroke-width="2.6"/><path d="M24,42 C32,26 68,26 76,42 C66,36 34,36 24,42 Z" fill="#78350f"/><ellipse cx="50" cy="64" rx="15" ry="11" fill="#a16207" stroke="#451a03" stroke-width="2"/><circle cx="39" cy="48" r="3" fill="#ffffff"/><circle cx="61" cy="48" r="3" fill="#ffffff"/><circle cx="39.5" cy="48" r="1.5" fill="#0f172a"/><circle cx="60.5" cy="48" r="1.5" fill="#0f172a"/><circle cx="44" cy="63" r="2.2" fill="#2d1206"/><circle cx="56" cy="63" r="2.2" fill="#2d1206"/>`),
+            yeti: svgWrap('#dbeafe', `<circle cx="30" cy="46" r="11" fill="#ffffff" stroke="#60a5fa" stroke-width="2.4"/><circle cx="70" cy="46" r="11" fill="#ffffff" stroke="#60a5fa" stroke-width="2.4"/><ellipse cx="50" cy="54" rx="28" ry="29" fill="#ffffff" stroke="#60a5fa" stroke-width="2.8"/><ellipse cx="50" cy="46" rx="18" ry="15" fill="#bae6fd" stroke="#38bdf8" stroke-width="2"/><circle cx="43" cy="44" r="3.2" fill="#1e293b"/><circle cx="57" cy="44" r="3.2" fill="#1e293b"/><circle cx="44" cy="43" r="1" fill="#ffffff"/><circle cx="58" cy="43" r="1" fill="#ffffff"/><path d="M41,53 Q50,60 59,53" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><polygon points="44,54 47,54 45.5,58" fill="#ffffff"/><polygon points="53,54 56,54 54.5,58" fill="#ffffff"/><circle cx="24" cy="24" r="3" fill="#ffffff"/><circle cx="78" cy="22" r="2.5" fill="#ffffff"/>`),
+            yen: svgWrap('#eff6ff', `<rect x="14" y="28" width="58" height="36" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2.6"/><circle cx="43" cy="46" r="11" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/><text x="43" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="18" fill="#15803d">¥</text><circle cx="68" cy="64" r="19" fill="#e2e8f0" stroke="#475569" stroke-width="2.8"/><text x="68" y="72" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#334155">¥</text>`),
+            yellow: svgWrap('#fefce8', `<g stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"><line x1="50" y1="12" x2="50" y2="21"/><line x1="50" y1="79" x2="50" y2="88"/><line x1="12" y1="50" x2="21" y2="50"/><line x1="79" y1="50" x2="88" y2="50"/><line x1="23" y1="23" x2="29" y2="29"/><line x1="71" y1="71" x2="77" y2="77"/><line x1="77" y1="23" x2="71" y2="29"/><line x1="29" y1="71" x2="23" y2="77"/></g><circle cx="50" cy="50" r="24" fill="#facc15" stroke="#ca8a04" stroke-width="3"/><circle cx="42" cy="46" r="2.8" fill="#78350f"/><circle cx="58" cy="46" r="2.8" fill="#78350f"/><path d="M42,56 Q50,63 58,56" fill="none" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>`),
+            yinyang: svgWrap('#f0fdf4', `<circle cx="50" cy="50" r="34" fill="#ffffff" stroke="#1e293b" stroke-width="3"/><path d="M50,16 A34,34 0 0,1 50,84 A17,17 0 0,1 50,50 A17,17 0 0,0 50,16 Z" fill="#1e293b"/><circle cx="50" cy="33" r="6" fill="#1e293b"/><circle cx="50" cy="67" r="6" fill="#ffffff"/>`),
+            nylon: svgWrap('#ecfeff', `<rect x="24" y="20" width="52" height="10" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.4"/><rect x="24" y="70" width="52" height="10" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.4"/><rect x="30" y="30" width="40" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/><g stroke="#38bdf8" stroke-width="2.4"><line x1="30" y1="38" x2="70" y2="38"/><line x1="30" y1="46" x2="70" y2="46"/><line x1="30" y1="54" x2="70" y2="54"/><line x1="30" y1="62" x2="70" y2="62"/></g><path d="M70,56 C84,56 80,74 88,78" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>`),
+            buggy: svgWrap('#fef9c3', `<path d="M6,74 Q50,66 94,74 V94 H6 Z" fill="#fde047"/><path d="M24,52 L34,30 H60 L72,50" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18,54 H78 L84,66 H16 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.6" stroke-linejoin="round"/><circle cx="30" cy="70" r="11" fill="#1e293b"/><circle cx="30" cy="70" r="4.5" fill="#facc15"/><circle cx="70" cy="70" r="11" fill="#1e293b"/><circle cx="70" cy="70" r="4.5" fill="#facc15"/><circle cx="80" cy="24" r="7" fill="#f59e0b"/>`),
+            rugby: svgWrap('#dcfce7', `<g transform="rotate(-32 50 50)"><ellipse cx="50" cy="50" rx="34" ry="20" fill="#92400e" stroke="#451a03" stroke-width="3"/><path d="M26,34 Q31,50 26,66 M74,34 Q69,50 74,66" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="36" y1="50" x2="64" y2="50" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><line x1="42" y1="45" x2="42" y2="55"/><line x1="50" y1="45" x2="50" y2="55"/><line x1="58" y1="45" x2="58" y2="55"/></g></g>`),
+            yoga: svgWrap('#fff7ed', `<ellipse cx="50" cy="78" rx="36" ry="8" fill="#a855f7" stroke="#6b21a8" stroke-width="2.4"/><circle cx="50" cy="28" r="11" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/><path d="M40,26 C42,16 58,16 60,26 Z" fill="#451a03"/><rect x="40" y="40" width="20" height="24" rx="8" fill="#ec4899" stroke="#9d174d" stroke-width="2.2"/><path d="M40,46 L24,62 L34,66 M60,46 L76,62 L66,66" fill="none" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40,64 C26,66 26,76 50,74 C74,76 74,66 60,64" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.4"/>`),
+            yoyo: svgWrap('#fff7ed', `<path d="M56,14 C72,18 76,34 62,48" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="14" r="5" fill="none" stroke="#475569" stroke-width="2.6"/><circle cx="46" cy="58" r="26" fill="#ef4444" stroke="#991b1b" stroke-width="3"/><circle cx="46" cy="58" r="16" fill="#facc15" stroke="#b45309" stroke-width="2.4"/><polygon points="46,46 49,53 57,54 51,59 53,67 46,63 39,67 41,59 35,54 43,53" fill="#ffffff"/>`),
+            yorkshire: svgWrap('#fef3c7', `<polygon points="30,36 22,16 42,28" fill="#92400e" stroke="#451a03" stroke-width="2.4" stroke-linejoin="round"/><polygon points="70,36 78,16 58,28" fill="#92400e" stroke="#451a03" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="25" ry="23" fill="#d97706" stroke="#78350f" stroke-width="2.6"/><ellipse cx="50" cy="58" rx="18" ry="15" fill="#fde68a"/><circle cx="41" cy="50" r="3" fill="#1e293b"/><circle cx="59" cy="50" r="3" fill="#1e293b"/><ellipse cx="50" cy="57" rx="4" ry="3" fill="#1e293b"/><path d="M44,64 Q50,69 56,64" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/><polygon points="50,31 40,24 40,36" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/><polygon points="50,31 60,24 60,36" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/><circle cx="50" cy="31" r="3.5" fill="#dc2626"/>`),
+            yuan: svgWrap('#faf5ff', `<rect x="14" y="28" width="58" height="36" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.6"/><circle cx="43" cy="46" r="11" fill="#fecaca" stroke="#dc2626" stroke-width="1.8"/><text x="43" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="18" fill="#b91c1c">¥</text><circle cx="68" cy="64" r="19" fill="#facc15" stroke="#a16207" stroke-width="2.8"/><text x="68" y="72" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#78350f">¥</text>`),
+            yuca: svgWrap('#f0fdf4', `<polygon points="34,62 66,62 60,84 40,84" fill="#ea580c" stroke="#9a3412" stroke-width="2.6"/><rect x="30" y="56" width="40" height="7" rx="3" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/><path d="M50,56 L22,38 L44,50 L28,24 L48,46 L50,16 L52,46 L72,24 L56,50 L78,38 Z" fill="#16a34a" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="20" r="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>`),
+            yukata: svgWrap('#f3e8ff', `<path d="M34,20 H66 L86,38 L78,52 L68,44 V82 H32 V44 L22,52 L14,38 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.6" stroke-linejoin="round"/><polygon points="36,20 50,44 64,20" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/><rect x="32" y="50" width="36" height="11" rx="2" fill="#ef4444" stroke="#991b1b" stroke-width="2.2"/><line x1="32" y1="55.5" x2="68" y2="55.5" stroke="#fde047" stroke-width="2.6"/><circle cx="40" cy="70" r="3.5" fill="#fde047"/><circle cx="60" cy="74" r="3.5" fill="#f472b6"/><circle cx="60" cy="36" r="3" fill="#fde047"/>`),
+            cowboy: svgWrap('#fef3c7', `<path d="M14,40 Q50,52 86,40 C78,34 68,36 64,20 C56,16 52,24 50,24 C48,24 44,16 36,20 C32,36 22,34 14,40 Z" fill="#92400e" stroke="#451a03" stroke-width="2.6" stroke-linejoin="round"/><line x1="33" y1="36" x2="67" y2="36" stroke="#facc15" stroke-width="4"/><circle cx="50" cy="54" r="16" fill="#fed7aa" stroke="#9a3412" stroke-width="2.3"/><circle cx="44" cy="53" r="2.4" fill="#1e293b"/><circle cx="56" cy="53" r="2.4" fill="#1e293b"/><path d="M44,61 Q50,66 56,61" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round"/><polygon points="34,70 66,70 50,86" fill="#ef4444" stroke="#991b1b" stroke-width="2.4" stroke-linejoin="round"/>`),
+            spray: svgWrap('#e0f2fe', `<rect x="32" y="42" width="34" height="40" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.8"/><rect x="32" y="54" width="34" height="16" fill="#ffffff" opacity=".85"/><path d="M42,42 V30 H62 L66,24 H34 V30 H42" fill="#475569" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/><path d="M62,32 L70,40" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><g fill="#38bdf8"><circle cx="76" cy="24" r="2.5"/><circle cx="84" cy="20" r="2.5"/><circle cx="84" cy="28" r="2.5"/><circle cx="90" cy="24" r="2"/></g>`),
+            hockey: svgWrap('#e0f2fe', `<path d="M26,20 L58,72 C61,76 66,78 72,76 L82,72" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M26,20 L58,72" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="34" cy="72" rx="14" ry="7" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/><ellipse cx="34" cy="69" rx="14" ry="5" fill="#475569"/>`),
+            playground: svgWrap('#dcfce7', `<path d="M6,74 Q50,68 94,74 V94 H6 Z" fill="#4ade80"/><line x1="18" y1="76" x2="26" y2="34" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/><line x1="26" y1="34" x2="34" y2="76" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/><path d="M26,34 H36 C40,52 50,68 62,72 L58,78 C44,72 34,56 30,42 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.4" stroke-linejoin="round"/><path d="M62,76 L70,32 H86 L90,76" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="74" y1="32" x2="74" y2="62" stroke="#64748b" stroke-width="2"/><line x1="82" y1="32" x2="82" y2="62" stroke="#64748b" stroke-width="2"/><rect x="71" y="60" width="14" height="5" rx="2" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>`),
+            trolley: svgWrap('#fef2f2', `<line x1="10" y1="18" x2="90" y2="18" stroke="#475569" stroke-width="2.6"/><line x1="50" y1="18" x2="50" y2="30" stroke="#475569" stroke-width="3"/><rect x="18" y="30" width="64" height="42" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="2.8"/><rect x="24" y="36" width="14" height="16" rx="3" fill="#bae6fd" stroke="#991b1b" stroke-width="1.8"/><rect x="43" y="36" width="14" height="16" rx="3" fill="#bae6fd" stroke="#991b1b" stroke-width="1.8"/><rect x="62" y="36" width="14" height="16" rx="3" fill="#bae6fd" stroke="#991b1b" stroke-width="1.8"/><rect x="18" y="56" width="64" height="7" fill="#facc15"/><circle cx="32" cy="75" r="7" fill="#1e293b"/><circle cx="68" cy="75" r="7" fill="#1e293b"/><line x1="10" y1="82" x2="90" y2="82" stroke="#64748b" stroke-width="3.5"/>`),
+            ferry: svgWrap('#dbeafe', `<path d="M6,70 Q50,64 94,70 V94 H6 Z" fill="#0284c7"/><rect x="28" y="32" width="44" height="22" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.4"/><rect x="34" y="37" width="10" height="8" rx="1.5" fill="#38bdf8"/><rect x="46" y="37" width="10" height="8" rx="1.5" fill="#38bdf8"/><rect x="58" y="37" width="10" height="8" rx="1.5" fill="#38bdf8"/><rect x="44" y="20" width="12" height="12" rx="2" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><path d="M14,54 H86 L78,72 H22 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.6" stroke-linejoin="round"/><path d="M16,80 Q32,76 48,80 T82,80" fill="none" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>`)
+        };
+
+        function renderVisual(item, sizeClass = 'w-16 h-16 text-5xl') {
+            if (item.svgId && CUSTOM_SVGS[item.svgId]) {
+                return `<span class="visual-badge ${sizeClass}">${CUSTOM_SVGS[item.svgId]}</span>`;
+            }
+            return `<span class="visual-badge ${sizeClass}">${item.emoji || '✨'}</span>`;
+        }
+
+        /* =====================================================================
+           2. DADOS PEDAGÓGICOS REVISADOS — LETRA Y (DIVISÃO SILÁBICA PT-BR)
+           - Corrigidos todos os problemas do código original:
+             * Removidas marcas/personagens protegidos (`YA-KULT`, `YOU-TUBE`,
+               `YU-GI-OH`).
+             * Removido erro ortográfico `Y-PÊ` (a árvore em português é IPÊ
+               com I; Ypê é marca comercial).
+             * Nomes próprios (`YAS-MIN`, `YA-GO`, `YO-LAN-DA`, `YU-RI`) e
+               palavras abstratas/ações (`YES`, `HAP-PY`, `YUM-MY`, `SUN-NY`)
+               organizados nas Palavras Extras (Desafios 4 e 5 + Lousa Mágica).
+             * Sessão `YI / Y=I` enriquecida com palavras concretas onde o Y
+               soa como I (`YIN-YANG`, `NY-LON`, `BUG-GY`, `RUG-BY`) e sessão
+               extra `Y FINAL` com termos muito usados no Brasil e no inglês!
+           ===================================================================== */
+        const STORAGE_KEYS = {
+            STUDENT: 'cbk_student_name',
+            STARS: 'cbk_letraY_stars_v2',
+            CARDS: 'cbk_letraY_solved_cards_v2',
+            BOARD_PREFIX: 'cbk_letraY_board_v2_'
+        };
+
+        const sectionsMeta = [
+            { id: 'ya',    label: 'YA',       title: 'Sílabas com YA',       group: 'Sílabas Iniciais com Y', num: 166, hex: '#ef4444', border: '#fecaca' },
+            { id: 'ye',    label: 'YE',       title: 'Sílabas com YE',       group: 'Sílabas Iniciais com Y', num: 167, hex: '#3b82f6', border: '#bfdbfe' },
+            { id: 'yi',    label: 'YI / Y=I', title: 'Y com Som de I',       group: 'Sílabas Iniciais com Y', num: 168, hex: '#22c55e', border: '#bbf7d0' },
+            { id: 'yo',    label: 'YO',       title: 'Sílabas com YO',       group: 'Sílabas Iniciais com Y', num: 169, hex: '#f97316', border: '#fed7aa' },
+            { id: 'yu',    label: 'YU',       title: 'Sílabas com YU',       group: 'Sílabas Iniciais com Y', num: 170, hex: '#a855f7', border: '#e9d5ff' },
+            { id: 'y_end', label: 'Y FINAL',  title: 'Y no Final da Palavra',group: 'Y no Final (Uso Bilíngue)', num: 171, hex: '#0d9488', border: '#99f6e4' }
+        ];
+
+        const getSectionLabel = id => sectionsMeta.find(s => s.id === id)?.label || id.toUpperCase();
+
+        const data = {
+            ya: [
+                { pt: "YA-KI-SO-BA", ptSpeak: "yakisoba", en: "Yakisoba", tr: "(IÁ-KI-SÔ-BÂ)", svgId: "yakisoba", emoji: "🍜", s1: "Warm tasty yakisoba with veggies!", t1: "Yakisoba quentinho com legumes!", st1: "(/uórm têis-ti iá-ki-sô-bâ uíd vé-djiz/)", s2: "I love eating noodles in yakisoba.", t2: "Eu adoro comer macarrão de yakisoba.", st2: "(/ai lâv í-ting nú-dôlz in iá-ki-sô-bâ/)" },
+                { pt: "YA-RA", ptSpeak: "Yara", en: "Yara Mermaid", tr: "(IÁ-RÂ MÛR-MÊID)", svgId: "yara", emoji: "🧜‍♀️", s1: "Yara is a mermaid from Brazilian tales!", t1: "Yara é a sereia das lendas do Brasil!", st1: "(/iá-râ iz ê mûr-mêid frôm brâ-zí-li-ân têilz/)", s2: "Yara wears a pink flower in her hair.", t2: "Yara usa uma flor rosa no cabelo.", st2: "(/iá-râ uêrz ê pínk fláu-êr in hêr hér/)" },
+                { pt: "YAK", ptSpeak: "iaque", en: "Yak", tr: "(IÉK)", svgId: "yak", emoji: "🐃", s1: "The furry brown yak loves cold peaks!", t1: "O yak peludo adora montanhas frias!", st1: "(/dâ fû-ri bráun iék lâvz kôuld píks/)", s2: "A yak has two big curved horns.", t2: "O yak tem dois chifres curvados.", st2: "(/ê iék héz tú bíg kûrvd hórnz/)" }
+            ],
+            ye: [
+                { pt: "YE-TI", ptSpeak: "yeti", en: "Yeti", tr: "(IÉ-TI)", svgId: "yeti", emoji: "❄️", s1: "A friendly white snow yeti smiles!", t1: "Um yeti branco da neve bem simpático!", st1: "(/ê frénd-li uáit snôu ié-ti smáilz/)", s2: "Big footprints left by the snow yeti.", t2: "Pegadas grandonas deixadas pelo yeti.", st2: "(/bíg fút-prínts léft bái dâ snôu ié-ti/)" },
+                { pt: "YEN", ptSpeak: "iene", en: "Yen", tr: "(IÊN)", svgId: "yen", emoji: "💴", s1: "Yen is the money used in Japan!", t1: "Yen é o dinheiro usado lá no Japão!", st1: "(/iên iz dâ mâ-ni iúzd in djâ-pén/)", s2: "Look at the shiny silver yen coin.", t2: "Olhe a moeda prateada de yen.", st2: "(/lúk ét dâ shái-ni síl-vêr iên kóin/)" },
+                { pt: "YEL-LOW", ptSpeak: "yellow", en: "Yellow Sun", tr: "(IÉ-LÔU SÂN)", svgId: "yellow", emoji: "☀️", s1: "The smiling sun is bright yellow!", t1: "O sol sorridente é amarelo (yellow)!", st1: "(/dâ smái-ling sân iz bráit ié-lôu/)", s2: "Yellow is a happy sunny color!", t2: "Amarelo é uma cor alegre de sol!", st2: "(/ié-lôu iz ê hé-pi sâ-ni kâ-lôr/)" }
+            ],
+            yi: [
+                { pt: "YIN-YANG", ptSpeak: "yin yang", en: "Yin-Yang", tr: "(ÍN-IÁNG)", svgId: "yinyang", emoji: "☯️", s1: "Yin-Yang is a famous balance symbol!", t1: "Yin-Yang é um símbolo famoso de equilíbrio!", st1: "(/ín-iáng iz ê fêi-mâs bé-lâns sím-bôl/)", s2: "Black and white fit together in Yin-Yang.", t2: "Preto e branco se encaixam no Yin-Yang.", st2: "(/blék énd uáit fít tu-gué-dhêr in ín-iáng/)" },
+                { pt: "NY-LON", ptSpeak: "náilon", en: "Nylon Thread", tr: "(NÁI-LON THRÉD)", svgId: "nylon", emoji: "🧵", s1: "Strong blue spool of nylon thread.", t1: "Carretel azul de fio de nylon forte.", st1: "(/stróng blu spúl óv nái-lon thréd/)", s2: "Nylon makes strong backpacks and kites!", t2: "O nylon faz mochilas e pipas resistentes!", st2: "(/nái-lon mêiks stróng bék-péks énd káits/)" },
+                { pt: "BUG-GY", ptSpeak: "búgui", en: "Beach Buggy", tr: "(BÍTCH BÂ-GUI)", svgId: "buggy", emoji: "🚗", s1: "Ride the red buggy on the sand dunes!", t1: "Passeie de buggy vermelho nas dunas!", st1: "(/ráid dâ réd bâ-gui on dâ sénd dúnz/)", s2: "A fun open beach buggy ride!", t2: "Um passeio divertido de buggy na praia!", st2: "(/ê fân ôu-pên bítch bâ-gui ráid/)" },
+                { pt: "RUG-BY", ptSpeak: "râgbi", en: "Rugby Ball", tr: "(RÂG-BI BÓL)", svgId: "rugby", emoji: "🏉", s1: "Pass the brown oval rugby ball!", t1: "Passe a bola oval marrom de rugby!", st1: "(/péss dâ bráun ôu-vâl râg-bi ból/)", s2: "Rugby is an exciting team sport!", t2: "Rugby é um esporte em equipe animado!", st2: "(/râg-bi iz én ik-sái-ting tím spórt/)" }
+            ],
+            yo: [
+                { pt: "YO-GA", ptSpeak: "yoga", en: "Yoga", tr: "(IÔU-GÂ)", svgId: "yoga", emoji: "🧘", s1: "Take a deep breath during yoga!", t1: "Respire bem fundo durante a yoga!", st1: "(/têik ê díp bréth diú-ring iôu-gâ/)", s2: "Stretch gently on the purple yoga mat.", t2: "Alongue devagar no tapete de yoga.", st2: "(/strétch djént-li on dâ pûr-pôl iôu-gâ mét/)" },
+                { pt: "YO-YO", ptSpeak: "ioiô", en: "Yo-Yo", tr: "(IÔU-IÔU)", svgId: "yoyo", emoji: "🪀", s1: "Spin the red star yo-yo up and down!", t1: "Gire o yo-yo vermelho para cima e para baixo!", st1: "(/spín dâ réd stár iôu-iôu âp énd dáun/)", s2: "Yo-yo is a classic fun toy!", t2: "O yo-yo é um brinquedo clássico divertido!", st2: "(/iôu-iôu iz ê klé-sik fân tói/)" },
+                { pt: "YORK-SHIRE", ptSpeak: "yorkshire", en: "Yorkshire Dog", tr: "(IÓRK-SHÊR DÓG)", svgId: "yorkshire", emoji: "🐶", s1: "A cute little Yorkshire with a red bow!", t1: "Um cachorrinho Yorkshire com laço vermelho!", st1: "(/ê kiút lí-tôl iórk-shêr uíd ê réd bôu/)", s2: "The tiny Yorkshire loves to play!", t2: "O pequeno Yorkshire adora brincar!", st2: "(/dâ tái-ni iórk-shêr lâvz tu plêi/)" }
+            ],
+            yu: [
+                { pt: "YU-AN", ptSpeak: "yuan", en: "Yuan", tr: "(IU-ÁN)", svgId: "yuan", emoji: "🪙", s1: "Yuan is the money used in China!", t1: "Yuan é o dinheiro usado na China!", st1: "(/iu-án iz dâ mâ-ni iúzd in tchái-nâ/)", s2: "A golden coin and red yuan bill.", t2: "Uma moeda dourada e nota de yuan.", st2: "(/ê gôul-dên kóin énd réd iu-án bíl/)" },
+                { pt: "YU-CA", ptSpeak: "iúca", en: "Yucca Plant", tr: "(IÂ-KÂ PLÉNT)", svgId: "yuca", emoji: "🪴", s1: "The green yuca plant has spiky leaves.", t1: "A planta yuca tem folhas pontudinhas.", st1: "(/dâ grín iâ-kâ plént héz spái-ki lívz/)", s2: "A pretty white flower on the yuca.", t2: "Uma flor branca bonita na yuca.", st2: "(/ê prí-ti uáit fláu-êr on dâ iâ-kâ/)" },
+                { pt: "YU-KA-TA", ptSpeak: "yukata", en: "Yukata Robe", tr: "(IU-KÁ-TÂ RÔUB)", svgId: "yukata", emoji: "👘", s1: "A blue Japanese summer yukata!", t1: "Um yukata azul japonês de verão!", st1: "(/ê blu djé-pâ-níz sâ-mêr iu-ká-tâ/)", s2: "Tie the red sash around the yukata.", t2: "Amarre a faixa vermelha no yukata.", st2: "(/tái dâ réd sésh â-ráund dâ iu-ká-tâ/)" }
+            ],
+            y_end: [
+                { pt: "COW-BOY", ptSpeak: "caubói", en: "Cowboy", tr: "(KÁU-BÓI)", svgId: "cowboy", emoji: "🤠", s1: "The friendly cowboy wears a brown hat!", t1: "O cowboy amigável usa chapéu marrom!", st1: "(/dâ frénd-li káu-bói uêrz ê bráun hét/)", s2: "A bright red scarf for the cowboy.", t2: "Um lenço vermelho brilhante no cowboy.", st2: "(/ê bráit réd skárf fôr dâ káu-bói/)" },
+                { pt: "SPRAY", ptSpeak: "spray", en: "Spray Bottle", tr: "(SPRÊI BÓ-TÔL)", svgId: "spray", emoji: "💦", s1: "Water plants gently with a spray!", t1: "Borrife água nas plantas com o spray!", st1: "(/uó-têr plénts djént-li uíd ê sprêi/)", s2: "Cool misty drops from the blue spray!", t2: "Gotinhas fresquinhas do spray azul!", st2: "(/kúl mís-ti dróps frôm dâ blu sprêi/)" },
+                { pt: "HOC-KEY", ptSpeak: "hóquei", en: "Ice Hockey", tr: "(ÁIS HÓ-KI)", svgId: "hockey", emoji: "🏒", s1: "Slide the black puck in ice hockey!", t1: "Deslize o disco preto no hockey!", st1: "(/sláid dâ blék pâk in áis hó-ki/)", s2: "Hockey is a super fast winter sport.", t2: "Hockey é um esporte bem rápido no gelo.", st2: "(/hó-ki iz ê sú-pêr fést uín-têr spórt/)" },
+                { pt: "PLAY-GROUND", ptSpeak: "playground", en: "Playground", tr: "(PLÊI-GRÁUND)", svgId: "playground", emoji: "🛝", s1: "Let's swing and slide at the playground!", t1: "Vamos balançar e escorregar no playground!", st1: "(/léts suíng énd sláid ét dâ plêi-gráund/)", s2: "Kids laugh together on the playground.", t2: "Crianças se divertem no playground.", st2: "(/kídz léf tu-gué-dhêr on dâ plêi-gráund/)" },
+                { pt: "TROL-LEY", ptSpeak: "trólei", en: "Trolley Car", tr: "(TRÓ-LI KÁR)", svgId: "trolley", emoji: "🚋", s1: "Clang-clang goes the red street trolley!", t1: "Tlim-tlim faz o bonde trolley vermelho!", st1: "(/kléng kléng gôuz dâ réd strít tró-li/)", s2: "Ride the sunny yellow and red trolley!", t2: "Passeie no trolley vermelho e amarelo!", st2: "(/ráid dâ sâ-ni ié-lôu énd réd tró-li/)" },
+                { pt: "FER-RY", ptSpeak: "ferry", en: "Ferry Boat", tr: "(FÉ-RI BÔUT)", svgId: "ferry", emoji: "⛴️", s1: "The blue ferry crosses the wide river!", t1: "A balsa ferry azul atravessa o rio!", st1: "(/dâ blu fé-ri kró-siz dâ uáid rí-vêr/)", s2: "Cars and people ride on the ferry!", t2: "Carros e pessoas viajam no ferry!", st2: "(/kárz énd pí-pôl ráid on dâ fé-ri/)" }
+            ]
+        };
+
+        const writingBonusData = {
+            ya: [
+                { pt: "YAS-MIN", ptSpeak: "Yasmin", en: "Yasmin (Name)", tr: "(IÁS-MÍN)", hint: "Nome próprio feminino lindo que significa a flor de jasmim!" },
+                { pt: "YA-GO", ptSpeak: "Yago", en: "Yago (Name)", tr: "(IÁ-GÔ)", hint: "Nome próprio masculino bem popular no Brasil começando com YA!" },
+                { pt: "YARD", ptSpeak: "yard", en: "Yard (Quintal)", tr: "(IÁRD)", hint: "Palavra em inglês para 'quintal' ou jardim na frente de casa!" }
+            ],
+            ye: [
+                { pt: "YES", ptSpeak: "yes", en: "Yes (Sim)", tr: "(IÉS)", hint: "Palavrinha mágica em inglês que quer dizer 'sim'!" },
+                { pt: "YEAR", ptSpeak: "year", en: "Year (Ano)", tr: "(ÍR)", hint: "Como falamos 'ano' em inglês — os doze meses inteirinhos!" },
+                { pt: "YEL-LING", ptSpeak: "yelling", en: "Shouting", tr: "(IÉ-LING)", hint: "Ação em inglês de chamar alguém falando bem alto no pátio!" }
+            ],
+            yi: [
+                { pt: "HAP-PY", ptSpeak: "happy", en: "Happy (Feliz)", tr: "(HÉ-PI)", hint: "Sentimento maravilhoso de alegria em inglês, terminando com Y com som de I!" },
+                { pt: "CY-BER", ptSpeak: "ciber", en: "Cyber", tr: "(SÁI-BÊR)", hint: "Prefixo usado para tudo o que é do mundo dos computadores e da internet!" },
+                { pt: "BI-CY-CLE", ptSpeak: "bicycle", en: "Bicycle", tr: "(BÁI-SI-KÔL)", hint: "Como escrevemos 'bicicleta' em inglês — o Y no meio tem som de I!" }
+            ],
+            yo: [
+                { pt: "YO-LAN-DA", ptSpeak: "Yolanda", en: "Yolanda (Name)", tr: "(IÔ-LÂN-DÂ)", hint: "Nome próprio feminino clássico que começa com a sílaba YO!" },
+                { pt: "YO-GURT", ptSpeak: "yogurt", en: "Yogurt (Iogurte)", tr: "(IÔU-GÛRT)", hint: "Como escrevemos 'iogurte' em inglês — cremosinho com frutas!" },
+                { pt: "YOUNG", ptSpeak: "young", en: "Young (Jovem)", tr: "(IÂNG)", hint: "Palavra em inglês para quem é novinho e cheio de energia!" }
+            ],
+            yu: [
+                { pt: "YU-RI", ptSpeak: "Yuri", en: "Yuri (Name)", tr: "(IÚ-RI)", hint: "Nome próprio masculino muito querido no Brasil começando com YU!" },
+                { pt: "YUM-MY", ptSpeak: "yummy", en: "Yummy (Gostoso)", tr: "(IÂ-MI)", hint: "Palavrinha divertida em inglês que falamos quando a comida está uma delícia!" },
+                { pt: "YU-KON", ptSpeak: "Yukon", en: "Yukon River", tr: "(IÚ-KÓN)", hint: "Nome de um rio famoso lá no norte gelado do Canadá!" }
+            ],
+            y_end: [
+                { pt: "BA-BY", ptSpeak: "baby", en: "Baby (Bebê)", tr: "(BÊI-BI)", hint: "Jeito carinhoso em inglês de chamar um neném bem fofinho!" },
+                { pt: "SUN-NY", ptSpeak: "sunny", en: "Sunny (Ensolarado)", tr: "(SÂ-NI)", hint: "Como chamamos em inglês um dia lindo cheio de sol brilhando!" },
+                { pt: "PLAY", ptSpeak: "play", en: "Play (Brincar)", tr: "(PLÊI)", hint: "Ação favorita das crianças em inglês: brincar, jogar e tocar música!" }
+            ]
+        };
+
+        /* =====================================================================
+           3. EFEITOS SONOROS & MOTOR DE FALA BILÍNGUE (PT-BR / EN-US)
+           ===================================================================== */
+        let audioCtx = null, speechSlowMode = false, allVoices = [], selectedEnVoiceURI = "", speechQueueTimeout = null;
 
         function initAudio() {
-            if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
-            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+            } catch (e) {}
         }
 
         function playSound(type) {
             initAudio();
             if (!audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            const now = audioCtx.currentTime;
-
-            if (type === 'plim') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(880, now);
-                osc.frequency.exponentialRampToValueAtTime(1760, now + 0.1);
-                gain.gain.setValueAtTime(0.3, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-                osc.start(now);
-                osc.stop(now + 0.5);
-            } else if (type === 'error') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(150, now);
-                osc.frequency.linearRampToValueAtTime(100, now + 0.2);
-                gain.gain.setValueAtTime(0.3, now);
-                gain.gain.linearRampToValueAtTime(0.001, now + 0.3);
-                osc.start(now);
-                osc.stop(now + 0.3);
-            } else if (type === 'success') {
-                [523.25, 659.25, 783.99].forEach((freq, i) => {
-                    const o = audioCtx.createOscillator();
-                    const g = audioCtx.createGain();
-                    o.connect(g);
-                    g.connect(audioCtx.destination);
-                    o.type = 'triangle';
-                    o.frequency.value = freq;
-                    g.gain.setValueAtTime(0.2, now + (i * 0.1));
-                    g.gain.linearRampToValueAtTime(0.001, now + 0.8 + (i * 0.1));
-                    o.start(now + (i * 0.1));
-                    o.stop(now + 1.2);
-                });
-            }
-        }
-
-        // --- DADOS COMPLETOS (YA, YE, YI, YO, YU) ---
-        const data = {
-            ya: [
-                { pt: "YA-KI-SO-BA", en: "Yakisoba", tr: "(IÁ-KI-SÔ-BÂ)", emoji: "🍜", s1: "I love yakisoba.", t1: "Eu amo yakisoba.", st1: "(/ai lâv iá-ki-sô-bÂ/)", s2: "Hot yakisoba.", t2: "Yakisoba quente.", st2: "(/hót iá-ki-sô-bÂ/)" },
-                { pt: "YA-KULT", en: "Yakult", tr: "(IÁ-KÚLT)", emoji: "🥤", s1: "Drink Yakult.", t1: "Beba Yakult.", st1: "(/drínk iá-kúlt/)", s2: "Sweet Yakult.", t2: "Yakult doce.", st2: "(/suít iá-kúlt/)" },
-                { pt: "YAS-MIN", en: "Yasmin", tr: "(IÁS-MÍN)", emoji: "👩", s1: "Hello Yasmin.", t1: "Olá Yasmin.", st1: "(/he-lôu iás-mín/)", s2: "Yasmin plays.", t2: "Yasmin brinca.", st2: "(/iás-mín plêiz/)" },
-                { pt: "YA-RA", en: "Yara", tr: "(IÁ-RÂ)", emoji: "🧜‍♀️", s1: "Yara is a mermaid.", t1: "Yara é uma sereia.", st1: "(/iá-rÂ iz ê mûr-mêid/)", s2: "Beautiful Yara.", t2: "Yara bonita.", st2: "(/biú-ti-fûl iá-rÂ/)" }
-            ],
-            ye: [
-                { pt: "YE-TI", en: "Yeti", tr: "(IÉ-TI)", emoji: "❄️", s1: "The yeti is big.", t1: "O yeti é grande.", st1: "(/dâ ié-ti iz bíg/)", s2: "Snow yeti.", t2: "Yeti da neve.", st2: "(/snôu ié-ti/)" },
-                { pt: "YES", en: "Yes", tr: "(IÉS)", emoji: "👍", s1: "Say yes.", t1: "Diga sim (yes).", st1: "(/sêi iés/)", s2: "Yes, please.", t2: "Sim, por favor.", st2: "(/iés plíz/)" },
-                { pt: "YEN", en: "Yen", tr: "(IÊN)", emoji: "💴", s1: "Japanese Yen.", t1: "Iene japonês.", st1: "(/djé-pÂ-níz iên/)", s2: "Money yen.", t2: "Dinheiro iene.", st2: "(/mÂ-ni iên/)" },
-                { pt: "YEL-LOW", en: "Yellow", tr: "(IÉ-LÔU)", emoji: "🟡", s1: "Color yellow.", t1: "Cor amarela.", st1: "(/kÂ-lôr ié-lôu/)", s2: "Yellow sun.", t2: "Sol amarelo.", st2: "(/ié-lôu sân/)" }
-            ],
-            yi: [
-                { pt: "YIN-YANG", en: "Yin Yang", tr: "(IN-IÁNG)", emoji: "☯️", s1: "Yin and Yang.", t1: "Yin e Yang.", st1: "(/in énd iáng/)", s2: "Balance symbol.", t2: "Símbolo de equilíbrio.", st2: "(/bé-lÂns sím-bÔl/)" },
-                { pt: "Y-PÊ", en: "Ype Tree", tr: "(I-PÊ)", emoji: "🌳", s1: "Yellow Ype.", t1: "Ipê amarelo.", st1: "(/ié-lôu i-pê/)", s2: "Flower tree.", t2: "Árvore florida.", st2: "(/fláu-êr trí/)" }
-            ],
-            yo: [
-                { pt: "YO-GA", en: "Yoga", tr: "(IÔ-GÂ)", emoji: "🧘‍♀️", s1: "Practice yoga.", t1: "Pratique yoga.", st1: "(/pré-tis iô-gÂ/)", s2: "Relax with yoga.", t2: "Relaxe com yoga.", st2: "(/ri-léks uíd iô-gÂ/)" },
-                { pt: "YOU-TUBE", en: "YouTube", tr: "(IU-TÚ-BI)", emoji: "▶️", s1: "Watch YouTube.", t1: "Assista YouTube.", st1: "(/uótch iu-tú-bi/)", s2: "Funny videos.", t2: "Vídeos engraçados.", st2: "(/fâ-ni ví-di-ôuz/)" },
-                { pt: "YORK-SHIRE", en: "Yorkshire", tr: "(IÓRK-SHÁIR)", emoji: "🐕", s1: "Cute Yorkshire.", t1: "Yorkshire fofo.", st1: "(/kiút iórk-sháir/)", s2: "Small dog.", t2: "Cachorro pequeno.", st2: "(/smól dóg/)" },
-                { pt: "YO-LAN-DA", en: "Yolanda", tr: "(IÔ-LÂN-DÂ)", emoji: "👩", s1: "Hi Yolanda.", t1: "Oi Yolanda.", st1: "(/hái iô-lân-dÂ/)", s2: "Yolanda sings.", t2: "Yolanda canta.", st2: "(/iô-lân-dÂ síngz/)" }
-            ],
-            yu: [
-                { pt: "YU-RI", en: "Yuri", tr: "(IÚ-RI)", emoji: "👨", s1: "My friend Yuri.", t1: "Meu amigo Yuri.", st1: "(/mai frénd iú-ri/)", s2: "Yuri runs.", t2: "Yuri corre.", st2: "(/iú-ri rânz/)" },
-                { pt: "YU-AN", en: "Yuan", tr: "(IU-ÁN)", emoji: "💴", s1: "Chinese Yuan.", t1: "Yuan chinês.", st1: "(/tchai-níz iu-án/)", s2: "Money coin.", t2: "Moeda de dinheiro.", st2: "(/mÂ-ni kóin/)" },
-                { pt: "YU-GI-OH", en: "Yu-Gi-Oh", tr: "(IU-GUI-Ô)", emoji: "🃏", s1: "Play Yu-Gi-Oh.", t1: "Jogar Yu-Gi-Oh.", st1: "(/plêi iu-gui-ô/)", s2: "Card game.", t2: "Jogo de cartas.", st2: "(/kárd guêim/)" }
-            ]
-        };
-
-        // --- RENDERIZAÇÃO ---
-        function shuffle(array) {
-            const newArray = [...array];
-            for (let i = newArray.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-            }
-            return newArray;
-        }
-
-        window.checkSyllable = function(btn, fullWord, correctSyllableText, cardId) {
-            const container = document.getElementById(`syllables-${cardId}`);
-            const currentIndex = parseInt(container.dataset.currentIndex);
-            const correctOrder = fullWord.split("-");
-
-            if (correctSyllableText === correctOrder[currentIndex]) {
-                playSound('plim');
-                btn.classList.add('syllable-correct');
-                container.dataset.currentIndex = currentIndex + 1;
-
-                if (currentIndex + 1 === correctOrder.length) {
-                    setTimeout(() => {
-                        playSound('success');
-                        const emojiBtn = document.getElementById(`emoji-${cardId}`);
-                        emojiBtn.classList.add('completed'); 
-                        speakSlowPT(fullWord);
-                    }, 500);
+            try {
+                const now = audioCtx.currentTime;
+                if (type === 'plim' || type === 'pop') {
+                    const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+                    osc.connect(gn); gn.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(type === 'plim' ? 880 : 520, now);
+                    osc.frequency.exponentialRampToValueAtTime(type === 'plim' ? 1560 : 780, now + (type === 'plim' ? .12 : .08));
+                    gn.gain.setValueAtTime(type === 'plim' ? .25 : .18, now);
+                    gn.gain.exponentialRampToValueAtTime(.001, now + (type === 'plim' ? .35 : .12));
+                    osc.start(now); osc.stop(now + (type === 'plim' ? .36 : .14));
+                } else if (type === 'error') {
+                    const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+                    osc.connect(gn); gn.connect(audioCtx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.linearRampToValueAtTime(135, now + .22);
+                    gn.gain.setValueAtTime(.24, now);
+                    gn.gain.linearRampToValueAtTime(.001, now + .26);
+                    osc.start(now); osc.stop(now + .28);
+                } else if (type === 'success') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+                        osc.connect(gn); gn.connect(audioCtx.destination);
+                        osc.type = 'triangle'; osc.frequency.value = freq;
+                        gn.gain.setValueAtTime(.22, now + i * .09);
+                        gn.gain.exponentialRampToValueAtTime(.001, now + .65 + i * .09);
+                        osc.start(now + i * .09); osc.stop(now + .7 + i * .09);
+                    });
                 }
+            } catch (e) {}
+        }
+
+        function scoreVoice(v, isEn) {
+            const name = (v.name || '').toLowerCase(), lang = (v.lang || '').toLowerCase();
+            if (isEn && !lang.startsWith('en')) return -100;
+            if (!isEn && !lang.startsWith('pt')) return -100;
+            if (isEn && ['albert','bad news','bahh','bells','boing','bubbles','cellos','deranged','good news','hysterical','jester','organ','superstar','trinoids','whisper','wobble','zarvox','eloquence'].some(b => name.includes(b))) return -50;
+            let score = isEn ? (lang === 'en-us' || lang === 'en_us' ? 35 : lang === 'en-gb' ? 20 : 10) : (lang === 'pt-br' || lang === 'pt_br' ? 50 : 10);
+            if (name.includes('natural')) score += 60;
+            if (name.includes('neural')) score += 55;
+            if (name.includes('enhanced') || name.includes('premium')) score += 50;
+            if (name.includes('online')) score += 45;
+            if (isEn && (name.includes('google us english') || name.includes('siri') || ['aria','jenny','ava','samantha','allison','nicky'].some(n => name.includes(n)))) score += 45;
+            if (!isEn && (name.includes('google português do brasil') || ['luciana','francisca','thalita','maria'].some(n => name.includes(n)))) score += 45;
+            if (!v.localService) score += 10;
+            return score;
+        }
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            allVoices = window.speechSynthesis.getVoices() || [];
+            const sel = document.getElementById('en-voice-select');
+            if (!sel || allVoices.length === 0) return;
+            const enVoices = allVoices.filter(v => scoreVoice(v, true) > 0).sort((a, b) => scoreVoice(b, true) - scoreVoice(a, true));
+            const prev = sel.value || selectedEnVoiceURI;
+            sel.innerHTML = `<option value="">✨ Automática (Melhor)</option>`;
+            enVoices.slice(0, 14).forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.voiceURI;
+                opt.textContent = `${v.name.replace('Microsoft ','').replace('Google ','')} (${v.lang})`;
+                sel.appendChild(opt);
+            });
+            if (prev && enVoices.some(v => v.voiceURI === prev)) sel.value = prev;
+        }
+
+        function onVoiceSelectChange() { selectedEnVoiceURI = document.getElementById('en-voice-select')?.value || ""; testEnglishVoice(); }
+        function testEnglishVoice() { speakEN("Hello! Let's learn the letter Y together!"); }
+        function toggleSpeechSpeed() {
+            speechSlowMode = !speechSlowMode;
+            document.getElementById('speed-toggle-btn').textContent = speechSlowMode ? '🐢 Modo: Bem Devagar' : '🐰 Modo: Normal';
+            showToast(speechSlowMode ? 'Áudio ajustado para bem devagar 🐢' : 'Áudio ajustado para velocidade normal 🐰');
+            speakPT(speechSlowMode ? 'Modo bem devagar ativado!' : 'Modo normal ativado!');
+        }
+
+        function getBestVoice(isEn) {
+            if (allVoices.length === 0 && 'speechSynthesis' in window) allVoices = window.speechSynthesis.getVoices() || [];
+            if (isEn && selectedEnVoiceURI) {
+                const c = allVoices.find(v => v.voiceURI === selectedEnVoiceURI);
+                if (c) return c;
+            }
+            return allVoices.filter(v => scoreVoice(v, isEn) > 0).sort((a, b) => scoreVoice(b, isEn) - scoreVoice(a, isEn))[0] || null;
+        }
+
+        function speakText(text, lang = 'pt-BR', rateOverride = null, onEnd = null) {
+            if (!('speechSynthesis' in window) || !text) { if (onEnd) onEnd(); return; }
+            try {
+                clearTimeout(speechQueueTimeout);
+                window.speechSynthesis.cancel();
+                speechQueueTimeout = setTimeout(() => {
+                    const u = new SpeechSynthesisUtterance(text);
+                    window._activeUtterance = u;
+                    const isEn = lang.toLowerCase().startsWith('en');
+                    const v = getBestVoice(isEn);
+                    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = isEn ? 'en-US' : 'pt-BR'; }
+                    u.rate = rateOverride !== null ? rateOverride : (isEn ? (speechSlowMode ? .70 : .86) : (speechSlowMode ? .76 : .92));
+                    u.pitch = isEn ? 1.04 : 1.02;
+                    if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
+                    window.speechSynthesis.speak(u);
+                }, 45);
+            } catch (e) { if (onEnd) onEnd(); }
+        }
+
+        function speakSequence(items) {
+            if (!items || !items.length) return;
+            const [first, ...rest] = items;
+            speakText(first.text, first.lang, first.rate ?? null, () => {
+                if (rest.length) setTimeout(() => speakSequence(rest), 220);
+            });
+        }
+
+        // Busca pronúncia natural PT (adaptada para termos com Y)
+        function getSpokenPT(wordOrItem) {
+            if (typeof wordOrItem === 'object' && wordOrItem) {
+                return (wordOrItem.ptSpeak || wordOrItem.pt.replace(/-/g, '')).toLowerCase();
+            }
+            const raw = String(wordOrItem || '');
+            for (const sec of sectionsMeta) {
+                const found = [...(data[sec.id] || []), ...(writingBonusData[sec.id] || [])].find(x => x.pt === raw);
+                if (found && found.ptSpeak) return found.ptSpeak.toLowerCase();
+            }
+            return raw.replace(/-/g, '').toLowerCase();
+        }
+
+        function speakPT(t) { speakText(t, 'pt-BR'); }
+        function speakSlowPT(w) { speakText(getSpokenPT(w), 'pt-BR', speechSlowMode ? .68 : .80); }
+        function speakEN(t, btn = null) {
+            if (btn) { btn.classList.add('speaking'); speakText(t, 'en-US', null, () => btn.classList.remove('speaking')); }
+            else speakText(t, 'en-US');
+        }
+        if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast-pill');
+            if (!el) return;
+            el.textContent = msg; el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        /* =====================================================================
+           4. AUTO-SAVE NO NAVEGADOR, RESET SEGURO & EXPORTAÇÃO PDF
+           ===================================================================== */
+        let autosavePulseTimer = null, solvedCardsMap = {};
+        function pulseAutosaveBadge(txt = 'Anotação salva! ✓') {
+            const b = document.getElementById('autosave-badge'), t = document.getElementById('autosave-text');
+            if (!b || !t) return;
+            t.textContent = txt; b.classList.add('saving-pulse');
+            clearTimeout(autosavePulseTimer);
+            autosavePulseTimer = setTimeout(() => { b.classList.remove('saving-pulse'); t.textContent = 'Salvo no navegador'; }, 1500);
+        }
+
+        function loadStudentName() {
+            try { const n = localStorage.getItem(STORAGE_KEYS.STUDENT) || ''; const i = document.getElementById('student-name-input'); if (i && n) i.value = n; } catch (e) {}
+        }
+        window.saveStudentName = val => { try { localStorage.setItem(STORAGE_KEYS.STUDENT, val.trim()); pulseAutosaveBadge('Nome salvo! ✓'); } catch (e) {} };
+
+        function persistBoardState(secId) {
+            const b = boards[secId]; if (!b) return;
+            try {
+                const layer = document.getElementById(`items-layer-${secId}`), stage = document.getElementById(`board-stage-${secId}`), guideEl = document.getElementById(`board-guide-${secId}`);
+                const tiles = [];
+                if (layer) layer.querySelectorAll('.draggable-tile').forEach(tile => tiles.push({
+                    type: tile.dataset.tileType || 'letter', value: tile.dataset.tileValue || tile.dataset.letter || '',
+                    color: tile.dataset.tileColor || '#2563eb', left: parseFloat(tile.style.left) || 20, top: parseFloat(tile.style.top) || 20
+                }));
+                localStorage.setItem(`${STORAGE_KEYS.BOARD_PREFIX}${secId}`, JSON.stringify({
+                    canvasData: b.hasStrokes ? b.canvas.toDataURL('image/png') : '', tiles,
+                    guide: guideEl ? guideEl.textContent : '', lined: stage ? stage.classList.contains('lined-paper') : true,
+                    nextTileX: b.nextTileX, nextTileY: b.nextTileY
+                }));
+                pulseAutosaveBadge(`Lousa ${getSectionLabel(secId)} salva! ✓`);
+            } catch (e) { showToast('⚠️ Memória do navegador quase cheia. Salve seu PDF!'); }
+        }
+
+        function restoreBoardState(secId) {
+            const b = boards[secId]; if (!b) return;
+            try {
+                const raw = localStorage.getItem(`${STORAGE_KEYS.BOARD_PREFIX}${secId}`); if (!raw) return;
+                const saved = JSON.parse(raw);
+                const stage = document.getElementById(`board-stage-${secId}`), guideEl = document.getElementById(`board-guide-${secId}`), guideSel = document.getElementById(`board-guide-select-${secId}`);
+                if (stage && typeof saved.lined === 'boolean') stage.classList.toggle('lined-paper', saved.lined);
+                if (guideEl && saved.guide) guideEl.textContent = saved.guide;
+                if (guideSel && saved.guide) guideSel.value = saved.guide;
+                if (typeof saved.nextTileX === 'number') b.nextTileX = saved.nextTileX;
+                if (typeof saved.nextTileY === 'number') b.nextTileY = saved.nextTileY;
+                if (saved.canvasData) {
+                    const img = new Image();
+                    img.onload = () => { b.ctx.clearRect(0, 0, b.canvas.width, b.canvas.height); b.ctx.drawImage(img, 0, 0, b.canvas.width, b.canvas.height); b.hasStrokes = true; b.history = []; saveCanvasSnapshot(secId); };
+                    img.src = saved.canvasData;
+                }
+                if (Array.isArray(saved.tiles)) saved.tiles.forEach(t => t.type === 'shape' ? createShapeTileOnBoard(secId, t.value, t.color, t.left, t.top, true) : createLetterTileOnBoard(secId, t.value, t.color, t.left, t.top, true));
+            } catch (e) {}
+        }
+
+        function loadSolvedCards() { try { solvedCardsMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.CARDS) || '{}'); } catch (e) { solvedCardsMap = {}; } }
+        function saveSolvedCard(k) { solvedCardsMap[k] = true; try { localStorage.setItem(STORAGE_KEYS.CARDS, JSON.stringify(solvedCardsMap)); pulseAutosaveBadge('Palavra salva! ✓'); } catch (e) {} }
+
+        window.openResetModal = () => { initAudio(); playSound('pop'); unlockPageScroll(true); toggleToolDock(false); document.getElementById('reset-all-modal')?.classList.add('open'); speakPT('Você quer limpar apenas as lousas ou apagar tudo para começar do zero?'); };
+        window.closeResetModal = () => { playSound('pop'); document.getElementById('reset-all-modal')?.classList.remove('open'); };
+        window.executeResetBoardsOnly = () => {
+            sectionsMeta.forEach(sec => {
+                clearBoard(sec.id, true); setBoardTraceGuide(sec.id, '', true);
+                const sel = document.getElementById(`board-guide-select-${sec.id}`); if (sel) sel.value = '';
+                try { localStorage.removeItem(`${STORAGE_KEYS.BOARD_PREFIX}${sec.id}`); } catch (_) {}
+            });
+            closeResetModal(); playSound('success'); showToast('📝 Todas as 6 lousas foram limpas!'); speakPT('Prontinho! Todas as lousas foram limpas!');
+        };
+        window.executeResetEverything = () => {
+            try {
+                localStorage.removeItem(STORAGE_KEYS.STARS); localStorage.removeItem(STORAGE_KEYS.CARDS);
+                sectionsMeta.forEach(sec => localStorage.removeItem(`${STORAGE_KEYS.BOARD_PREFIX}${sec.id}`));
+            } catch (e) {}
+            completedChallenges = {}; solvedCardsMap = {};
+            closeResetModal(); renderAllSections(); playSound('success');
+            showToast('🧹 Tudo apagado! Caderno da Letra Y zerado!'); speakPT('Tudo apagado! O caderno da letra Y está zeradinho!');
+        };
+
+        window.prepareAndSavePDF = () => {
+            try {
+                initAudio(); playSound('pop'); unlockPageScroll(true); toggleToolDock(false); closeResetModal();
+                const name = document.getElementById('student-name-input')?.value.trim() || '___________________________________';
+                document.getElementById('print-student-name').textContent = name;
+                document.getElementById('print-date').textContent = new Date().toLocaleDateString('pt-BR');
+                document.getElementById('print-stars-summary').textContent = `${document.getElementById('stars-counter')?.textContent || '0 / 30 Desafios'} ⭐`;
+                sectionsMeta.forEach(sec => {
+                    clearSelectedTiles(sec.id);
+                    const b = boards[sec.id], img = document.getElementById(`print-img-${sec.id}`);
+                    if (b && b.canvas && img) { try { img.src = b.canvas.toDataURL('image/png'); } catch (_) {} }
+                });
+                showToast('📄 Preparando PDF! Escolha "Salvar como PDF".');
+                speakPT('Preparando o seu caderno em P D F! Escolha salvar como P D F.');
+                setTimeout(() => window.print(), 260);
+            } catch (e) { showToast('Use o menu Imprimir do navegador e escolha Salvar como PDF.'); }
+        };
+
+        /* =====================================================================
+           5. RENDERIZAÇÃO DAS 6 SESSÕES, CARTÕES, DESAFIOS E LOUSAS
+           ===================================================================== */
+        function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        function shuffleDifferent(arr) {
+            if (arr.length <= 1 || new Set(arr).size === 1) return [...arr];
+            let res = shuffle(arr), t = 0;
+            while (res.join('-') === arr.join('-') && t < 10) { res = shuffle(arr); t++; }
+            return res;
+        }
+        function escapeJS(str) { return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+        window.checkSyllable = function(btn, fullWord, clickedSyllable, cardId) {
+            const container = document.getElementById(`syllables-${cardId}`);
+            const idx = parseInt(container.dataset.currentIndex, 10);
+            const order = fullWord.split("-");
+            if (clickedSyllable === order[idx]) {
+                playSound('plim'); btn.classList.add('syllable-correct'); container.dataset.currentIndex = idx + 1;
+                if (idx + 1 === order.length) {
+                    saveSolvedCard(fullWord);
+                    setTimeout(() => { playSound('success'); document.getElementById(`emoji-${cardId}`)?.classList.add('completed'); speakSlowPT(fullWord); }, 380);
+                } else { speakText(clickedSyllable.toLowerCase(), 'pt-BR', .95); }
             } else {
-                playSound('error');
-                btn.classList.add('syllable-wrong');
-                setTimeout(() => {
-                    btn.classList.remove('syllable-wrong');
-                }, 500);
+                playSound('error'); btn.classList.add('syllable-wrong');
+                setTimeout(() => btn.classList.remove('syllable-wrong'), 480);
             }
         };
 
-        function renderBlocks() {
-            const vocabContainer = document.getElementById('vocab-container');
-            let cardCounter = 0;
+        window.practiceBonusWord = function(secId, ptWithHyphens, enWord, hint) {
+            initAudio(); playSound('pop');
+            const clean = ptWithHyphens.replace(/-/g, '');
+            const spoken = getSpokenPT(ptWithHyphens);
+            setBoardTraceGuide(secId, clean);
+            const sel = document.getElementById(`board-guide-select-${secId}`); if (sel) sel.value = clean;
+            showToast(`✍️ Guia na lousa: ${ptWithHyphens} (${enWord})`);
+            speakSequence([{ text: `${spoken}! ${hint}`, lang: 'pt-BR' }, { text: `In English: ${enWord}!`, lang: 'en-US' }]);
+        };
 
-            const sections = ['ya', 'ye', 'yi', 'yo', 'yu'];
+        function renderAllSections() {
+            loadSolvedCards();
+            const contentArea = document.getElementById('content-area'), vocabContainer = document.getElementById('vocab-container');
+            contentArea.innerHTML = ''; vocabContainer.innerHTML = '';
+            let cardCounter = 0, lastGroup = '';
 
-            const contentArea = document.getElementById('content-area');
-            const titles = {
-                'ya': 'Sílabas com YA', 'ye': 'Sílabas com YE', 'yi': 'Sílabas com YI', 'yo': 'Sílabas com YO', 'yu': 'Sílabas com YU'
-            };
-            const colors = {
-                'ya': 'red', 'ye': 'blue', 'yi': 'green', 'yo': 'orange', 'yu': 'purple'
-            };
+            sectionsMeta.forEach(sec => {
+                const items = data[sec.id] || [], bonusItems = writingBonusData[sec.id] || [];
+                if (sec.group !== lastGroup) {
+                    lastGroup = sec.group;
+                    const div = document.createElement('div');
+                    div.className = 'mb-8 mt-4 flex items-center gap-3';
+                    div.innerHTML = `<div class="h-1 flex-1 rounded-full bg-indigo-200/70"></div><span class="kids-font text-base md:text-lg font-bold text-indigo-700 bg-white border-2 border-indigo-200 px-5 py-1.5 rounded-full shadow-sm">✨ ${sec.group}</span><div class="h-1 flex-1 rounded-full bg-indigo-200/70"></div>`;
+                    contentArea.appendChild(div);
+                }
 
-            sections.forEach(section => {
-                if (!data[section]) return;
-                
-                const color = colors[section] || 'gray';
-                const sectionDiv = document.createElement('section');
-                sectionDiv.id = `sec-${section}`;
-                sectionDiv.className = "mb-16 scroll-mt-32";
-                sectionDiv.innerHTML = `
-                    <div class="flex items-center gap-3 mb-6 border-b-4 border-${color}-200 pb-2">
-                        <div class="w-10 h-10 bg-${color}-500 rounded-full flex items-center justify-center text-white font-bold shadow-md text-sm">${section.toUpperCase()}</div>
-                        <h2 class="kids-font text-3xl text-${color}-600">${titles[section]}</h2>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-${section}"></div>
-                `;
-                contentArea.appendChild(sectionDiv);
+                const sectionEl = document.createElement('section');
+                sectionEl.id = `sec-${sec.id}`;
+                sectionEl.className = 'mb-20 scroll-mt-44';
 
-                const container = document.getElementById(`grid-${section}`);
-
-                data[section].forEach(item => {
+                const cardsHTML = items.map(item => {
                     cardCounter++;
-                    const cardId = `card-${cardCounter}`;
-                    const syllablesCorrect = item.pt.split("-");
-                    const syllablesToRender = syllablesCorrect.length > 1 ? shuffle(syllablesCorrect) : syllablesCorrect;
-                    
-                    let sylButtons = syllablesToRender.map(s => 
-                        `<button onclick="checkSyllable(this, '${item.pt}', '${s}', '${cardId}')" class="syllable-game-btn">${s}</button>`
-                    ).join("");
-                    
-                    const card = `
+                    const cid = `card-${cardCounter}`, solved = Boolean(solvedCardsMap[item.pt]);
+                    const syls = item.pt.split("-"), disp = solved ? syls : shuffleDifferent(syls);
+                    const sylBtns = disp.map(s => `<button onclick="checkSyllable(this,'${escapeJS(item.pt)}','${escapeJS(s)}','${cid}')" class="syllable-game-btn ${solved ? 'syllable-correct' : ''}">${s}</button>`).join('');
+
+                    vocabContainer.innerHTML += `
+                        <div class="vocab-item">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 flex items-center justify-center flex-shrink-0">${renderVisual(item, 'w-10 h-10 text-3xl')}</div>
+                                <div class="flex flex-col">
+                                    <span class="font-bold text-slate-800 text-lg leading-tight">${item.en}</span>
+                                    <span class="font-mono text-amber-600 text-xs font-semibold">${item.tr}</span>
+                                    <span class="text-xs font-bold text-indigo-500 uppercase mt-0.5">${item.pt}</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button onclick="speakSlowPT('${escapeJS(item.pt)}')" class="btn-audio bg-emerald-50 text-emerald-700 border-emerald-200" title="Português">🇧🇷</button>
+                                <button onclick="speakEN('${escapeJS(item.en)}',this)" class="btn-audio" title="Inglês">🇺🇸</button>
+                            </div>
+                        </div>`;
+
+                    return `
                         <div class="card-word">
                             <div class="p-5 flex flex-col items-center gap-4 h-full">
-                                <div id="emoji-${cardId}" onclick="speakSlowPT('${item.pt}')" class="emoji-container emoji-btn w-24 h-24 bg-gradient-to-br from-indigo-50 to-white rounded-full flex items-center justify-center text-5xl shadow-inner border border-indigo-100" title="Toque para ouvir em Português">
-                                    ${item.emoji}
+                                <div id="emoji-${cid}" onclick="speakSlowPT('${escapeJS(item.pt)}')" class="emoji-btn ${solved ? 'completed' : ''} w-28 h-28 bg-gradient-to-br from-indigo-50 to-white rounded-full flex items-center justify-center shadow-inner border-2 border-indigo-100 p-2" title="Toque para ouvir em Português">
+                                    ${renderVisual(item, 'w-20 h-20 text-5xl')}
                                 </div>
                                 <div class="w-full text-center flex-1 flex flex-col">
-                                    <div id="syllables-${cardId}" data-current-index="0" class="flex gap-2 mb-4 justify-center flex-wrap">${sylButtons}</div>
-                                    <div class="bg-indigo-50 rounded-xl p-3 mb-4 border border-indigo-100">
+                                    <div id="syllables-${cid}" data-current-index="${solved ? syls.length : 0}" class="flex gap-2 mb-4 justify-center flex-wrap">${sylBtns}</div>
+                                    <div class="bg-indigo-50/90 rounded-2xl p-3 mb-4 border border-indigo-100">
                                         <div class="flex items-center justify-center gap-3">
                                             <span class="text-2xl font-bold text-indigo-700 uppercase tracking-wide font-sans">${item.en}</span>
-                                            <button onclick="speakEN('${item.en}')" class="btn-audio shadow-sm" aria-label="Ouvir em inglês">🔊</button>
+                                            <button onclick="speakEN('${escapeJS(item.en)}',this)" class="btn-audio shadow-sm" aria-label="Ouvir ${item.en}">🔊</button>
                                         </div>
                                         <span class="transcription font-mono mt-1 block">${item.tr}</span>
                                     </div>
-                                    <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-indigo-300 text-left space-y-4 mt-auto shadow-sm">
-                                        <div class="relative group">
+                                    <div class="bg-slate-50 p-4 rounded-2xl border-l-4 border-indigo-300 text-left space-y-3.5 mt-auto shadow-sm">
+                                        <div>
                                             <div class="flex justify-between items-start gap-2">
-                                                <span class="text-[13px] font-bold text-gray-800 leading-tight">${item.s1}</span>
-                                                <button onclick="speakEN('${item.s1.replace(/'/g, "\\'")}')" class="btn-audio w-6 h-6 text-[10px]" aria-label="Ouvir frase 1">🔊</button>
+                                                <span class="text-[13px] font-bold text-slate-800 leading-tight">${item.s1}</span>
+                                                <button onclick="speakEN('${escapeJS(item.s1)}',this)" class="btn-audio w-7 h-7 text-xs">🔊</button>
                                             </div>
                                             <span class="translation-text">${item.t1}</span>
-                                            <span class="simplified-pron mt-1 block">${item.st1}</span>
+                                            <span class="simplified-pron mt-0.5 block">${item.st1}</span>
                                         </div>
-                                        <div class="relative group border-t border-gray-200 pt-3">
+                                        <div class="border-t border-slate-200 pt-3">
                                             <div class="flex justify-between items-start gap-2">
-                                                <span class="text-[13px] font-bold text-gray-800 leading-tight">${item.s2}</span>
-                                                <button onclick="speakEN('${item.s2.replace(/'/g, "\\'")}')" class="btn-audio w-6 h-6 text-[10px]" aria-label="Ouvir frase 2">🔊</button>
+                                                <span class="text-[13px] font-bold text-slate-800 leading-tight">${item.s2}</span>
+                                                <button onclick="speakEN('${escapeJS(item.s2)}',this)" class="btn-audio w-7 h-7 text-xs">🔊</button>
                                             </div>
                                             <span class="translation-text">${item.t2}</span>
-                                            <span class="simplified-pron mt-1 block">${item.st2}</span>
+                                            <span class="simplified-pron mt-0.5 block">${item.st2}</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>`;
-                    
-                    container.innerHTML += card;
+                }).join('');
 
-                    // Adiciona ao vocabulário
-                    const vocabCard = `
-                        <div class="vocab-item">
-                            <div class="vocab-content">
-                                <span class="vocab-en">${item.en}</span>
-                                <span class="vocab-ipa">${item.tr}</span>
-                                <span class="vocab-pt">${item.pt.replace(/-/g, "")}</span>
+                bonusItems.forEach(bItem => {
+                    vocabContainer.innerHTML += `
+                        <div class="vocab-item bg-purple-50/40 border-purple-200">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-xl flex-shrink-0">✍️</div>
+                                <div class="flex flex-col">
+                                    <span class="font-bold text-slate-800 text-base leading-tight">${bItem.en}</span>
+                                    <span class="font-mono text-amber-600 text-xs font-semibold">${bItem.tr}</span>
+                                    <span class="text-xs font-bold text-purple-600 uppercase mt-0.5">${bItem.pt} <span class="text-[10px] font-normal normal-case text-slate-400">(Escrita)</span></span>
+                                </div>
                             </div>
-                            <button onclick="speakEN('${item.en}')" class="btn-audio" aria-label="Ouvir ${item.en}">🔊</button>
-                        </div>
-                    `;
-                    vocabContainer.innerHTML += vocabCard;
+                            <div class="flex gap-1.5">
+                                <button onclick="speakSlowPT('${escapeJS(bItem.pt)}')" class="btn-audio bg-emerald-50 text-emerald-700 border-emerald-200">🇧🇷</button>
+                                <button onclick="speakEN('${escapeJS(bItem.en)}',this)" class="btn-audio">🇺🇸</button>
+                            </div>
+                        </div>`;
                 });
+
+                const bonusChipsHTML = bonusItems.map(b => `<button onclick="practiceBonusWord('${sec.id}','${escapeJS(b.pt)}','${escapeJS(b.en)}','${escapeJS(b.hint)}')" class="bonus-word-chip"><span>🔊</span><span>${b.pt}</span><span class="text-xs text-sky-600 font-semibold">(${b.en})</span></button>`).join('');
+                const concreteOpts = items.map(it => { const c = it.pt.replace(/-/g, ''); return `<option value="${c}">${c} (${it.en})</option>`; }).join('');
+                const bonusOpts = bonusItems.map(it => { const c = it.pt.replace(/-/g, ''); return `<option value="${c}">✍️ ${c} (${it.en})</option>`; }).join('');
+
+                sectionEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-3 mb-6 border-b-4 pb-2" style="border-color:${sec.border};">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold shadow-md text-lg kids-font" style="background-color:${sec.hex};">${sec.num}</div>
+                            <div>
+                                <h2 class="kids-font text-3xl leading-none" style="color:${sec.hex};">${sec.title}</h2>
+                                <span class="text-xs font-semibold text-slate-400">${items.length} figuras fiéis + ${bonusItems.length} palavras extras nos desafios</span>
+                            </div>
+                        </div>
+                        <button onclick="speakPT('${escapeJS(sec.title)}!')" class="btn-audio w-10 h-10 text-lg" title="Ouvir o som da família">🔊</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 cards-print-grid">${cardsHTML}</div>
+
+                    <div class="challenge-strip">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="kids-font text-xl md:text-2xl text-indigo-700 flex items-center gap-2"><span>🏆</span> Desafios da Sessão ${sec.label}</h3>
+                                <p class="text-xs text-slate-500 font-medium">Do mais fácil ao mais difícil • Clique em um botão para ouvir e jogar!</p>
+                            </div>
+                            <span class="text-xs font-bold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full border border-indigo-200 no-print">🔊 Com Áudio em Português &amp; Inglês</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                            <button id="cbtn-${sec.id}-1" onclick="startChallenge('${sec.id}',1)" class="challenge-btn bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100"><span class="text-xs font-bold uppercase text-emerald-600">⭐ Nível 1 • Fácil</span><span class="text-2xl">👂</span><span class="text-sm leading-tight">Ouça e Ache</span></button>
+                            <button id="cbtn-${sec.id}-2" onclick="startChallenge('${sec.id}',2)" class="challenge-btn bg-sky-50 border-sky-300 text-sky-800 hover:bg-sky-100"><span class="text-xs font-bold uppercase text-sky-600">⭐⭐ Nível 2</span><span class="text-2xl">🔗</span><span class="text-sm leading-tight">Ligue Objetos</span></button>
+                            <button id="cbtn-${sec.id}-3" onclick="startChallenge('${sec.id}',3)" class="challenge-btn bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100"><span class="text-xs font-bold uppercase text-amber-600">⭐⭐⭐ Nível 3</span><span class="text-2xl">🇺🇸</span><span class="text-sm leading-tight">Listen English</span></button>
+                            <button id="cbtn-${sec.id}-4" onclick="startChallenge('${sec.id}',4)" class="challenge-btn bg-purple-50 border-purple-300 text-purple-800 hover:bg-purple-100"><span class="text-xs font-bold uppercase text-purple-600">⭐⭐⭐⭐ Nível 4</span><span class="text-2xl">🔤</span><span class="text-sm leading-tight">Monte a Palavra</span></button>
+                            <button id="cbtn-${sec.id}-5" onclick="startChallenge('${sec.id}',5)" class="challenge-btn bg-rose-50 border-rose-300 text-rose-800 hover:bg-rose-100 col-span-2 sm:col-span-1"><span class="text-xs font-bold uppercase text-rose-600">⭐⭐⭐⭐⭐ Super</span><span class="text-2xl">🚀</span><span class="text-sm leading-tight">Bilíngue + Escrita</span></button>
+                        </div>
+                        <div class="bonus-writing-box">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="kids-font text-sm font-bold text-purple-700">✍️ Palavras Extras da Sessão ${sec.label} (Nomes Próprios, Ações &amp; Ideias):</span>
+                                <span class="text-[11px] text-slate-500 font-medium no-print">Toque para ouvir e enviar como guia na lousa!</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">${bonusChipsHTML}</div>
+                        </div>
+                        <div id="challenge-arena-${sec.id}" class="hidden mt-5 bg-gradient-to-br from-indigo-50/70 to-purple-50/70 border-2 border-indigo-200 rounded-2xl p-4 md:p-6 animate-pop"></div>
+                    </div>
+
+                    <div id="board-wrapper-${sec.id}" class="board-wrapper">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">📝</span>
+                                <div>
+                                    <h3 class="kids-font text-lg md:text-xl text-slate-700 leading-tight">Caderno &amp; Lousa Mágica — Sessão ${sec.label}</h3>
+                                    <p class="text-xs text-slate-500 no-print">Tudo que escrever ou montar aqui fica salvo automaticamente!</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 no-print">
+                                <select id="board-guide-select-${sec.id}" onchange="setBoardTraceGuide('${sec.id}',this.value)" class="text-xs font-bold bg-slate-50 border border-slate-300 text-slate-700 rounded-full px-3 py-1.5 cursor-pointer outline-none">
+                                    <option value="">✨ Guia de escrita: Nenhuma</option>
+                                    <optgroup label="🖼️ Palavras com Figura">${concreteOpts}</optgroup>
+                                    <optgroup label="✍️ Palavras Extras (Nomes &amp; Ideias)">${bonusOpts}</optgroup>
+                                </select>
+                                <button onclick="readBoardLetters('${sec.id}')" class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-1.5 rounded-full transition">🔊 Ler Palavra</button>
+                                <button onclick="openToolsForBoard('${sec.id}')" class="text-xs font-bold bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1.5 rounded-full transition">🎨 Ferramentas</button>
+                                <button id="board-lock-btn-${sec.id}" onclick="toggleBoardLock('${sec.id}')" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-full shadow-sm transition">🔒 Travar Tela p/ Escrever</button>
+                            </div>
+                        </div>
+                        <div id="board-stage-${sec.id}" class="board-stage lined-paper" data-sec="${sec.id}">
+                            <div id="board-guide-${sec.id}" class="board-trace-guide"></div>
+                            <canvas id="canvas-${sec.id}" class="board-canvas" width="1000" height="440"></canvas>
+                            <img id="print-img-${sec.id}" class="print-canvas-img" alt="Lousa ${sec.label}" />
+                            <div id="items-layer-${sec.id}" class="board-items-layer"></div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-xs text-slate-500 no-print">
+                            <span id="board-status-${sec.id}" class="font-semibold text-indigo-600">💡 Dica: Ao tocar na lousa, a página trava automaticamente para desenhar sem rolar!</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="undoBoard('${sec.id}')" class="font-bold text-amber-700 hover:underline">↩️ Desfazer</button>
+                                <span>•</span>
+                                <button onclick="clearBoard('${sec.id}')" class="font-bold text-rose-600 hover:underline">🗑️ Limpar Esta Lousa</button>
+                            </div>
+                        </div>
+                    </div>`;
+                contentArea.appendChild(sectionEl);
             });
+
+            initAllBoards();
+            loadProgressStars();
         }
 
-        // --- SISTEMA DE FALA ---
-        let voices = [];
-        function loadVoices() { voices = window.speechSynthesis.getVoices(); }
-        if (window.speechSynthesis.onvoiceschanged !== undefined) {
-            window.speechSynthesis.onvoiceschanged = loadVoices;
-        }
-        loadVoices();
+        /* =====================================================================
+           6. SISTEMA DOS 5 DESAFIOS PROGRESSIVOS POR SESSÃO (30 DESAFIOS)
+           ===================================================================== */
+        const challengeState = {};
+        let completedChallenges = {};
 
-        function speakSlowPT(textWithHyphens) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const cleanText = textWithHyphens.replace(/-/g, "").toLowerCase();
-                const utterance = new SpeechSynthesisUtterance(cleanText);
-                utterance.lang = 'pt-BR';
-                utterance.rate = 0.8; 
-                utterance.pitch = 1.0; 
-                window.speechSynthesis.speak(utterance);
+        function loadProgressStars() {
+            try { completedChallenges = JSON.parse(localStorage.getItem(STORAGE_KEYS.STARS) || '{}'); } catch (e) { completedChallenges = {}; }
+            updateStarsUI();
+        }
+        function markChallengeCompleted(secId, level) {
+            completedChallenges[`${secId}-${level}`] = true;
+            try { localStorage.setItem(STORAGE_KEYS.STARS, JSON.stringify(completedChallenges)); pulseAutosaveBadge('Desafio salvo! ⭐'); } catch (e) {}
+            updateStarsUI();
+        }
+        function updateStarsUI() {
+            let count = 0; const total = sectionsMeta.length * 5;
+            sectionsMeta.forEach(s => { for (let l = 1; l <= 5; l++) { const done = Boolean(completedChallenges[`${s.id}-${l}`]); if (done) count++; document.getElementById(`cbtn-${s.id}-${l}`)?.classList.toggle('done-badge', done); } });
+            const el = document.getElementById('stars-counter'); if (el) el.textContent = `${count} / ${total} Desafios`;
+        }
+        function closeChallengeArena(secId) {
+            const a = document.getElementById(`challenge-arena-${secId}`);
+            if (a) { a.classList.add('hidden'); a.innerHTML = ''; }
+            for (let i = 1; i <= 5; i++) document.getElementById(`cbtn-${secId}-${i}`)?.classList.remove('active-challenge');
+        }
+
+        window.startChallenge = function(secId, level) {
+            initAudio(); playSound('pop');
+            for (let i = 1; i <= 5; i++) document.getElementById(`cbtn-${secId}-${i}`)?.classList.toggle('active-challenge', i === level);
+            const arena = document.getElementById(`challenge-arena-${secId}`); if (!arena) return;
+            arena.classList.remove('hidden');
+            const pool = data[secId] || [], bonus = writingBonusData[secId] || [];
+
+            if (level === 1) {
+                challengeState[secId] = { level: 1, round: 0, targets: shuffle(pool).slice(0, 2) };
+                renderChallenge1(secId);
+            } else if (level === 2) {
+                const ch = shuffle(pool).slice(0, Math.min(3, pool.length));
+                challengeState[secId] = { level: 2, items: ch, leftItems: shuffle(ch), rightItems: shuffle(ch), selectedLeft: null, selectedRight: null, matchedCount: 0 };
+                renderChallenge2(secId);
+                speakPT("Desafio dois! Ligue a figura à palavra certa!");
+            } else if (level === 3) {
+                challengeState[secId] = { level: 3, round: 0, targets: shuffle(pool).slice(0, 2) };
+                renderChallenge3(secId);
+            } else if (level === 4) {
+                const target = shuffle(bonus.length ? [...bonus, ...shuffle(pool).slice(0, 2)] : pool)[0];
+                const cleanWord = target.pt.replace(/-/g, '');
+                challengeState[secId] = { level: 4, target, isBonusWord: Boolean(target.hint), cleanWord, letters: shuffleDifferent(cleanWord.split('').map((ch, idx) => ({ id: idx, ch, used: false }))), typedIndex: 0 };
+                renderChallenge4(secId);
+                speakPT(`Desafio quatro! Monte a palavra: ${getSpokenPT(target)}!${target.hint ? ' Dica: ' + target.hint : ''}`);
+            } else if (level === 5) {
+                const ch = shuffle(pool).slice(0, Math.min(3, pool.length));
+                challengeState[secId] = { level: 5, items: ch, leftItems: shuffle(ch), rightItems: shuffle(ch), selectedLeft: null, selectedRight: null, matchedCount: 0, writingTarget: bonus.length ? shuffle(bonus)[0] : ch[0] };
+                renderChallenge5(secId);
+                speakSequence([{ text: "Super Desafio cinco! Modo bilíngue!", lang: "pt-BR" }, { text: "Match the English word with the right picture!", lang: "en-US" }]);
             }
-        }
-
-        function speakEN(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                
-                if (voices.length === 0) loadVoices();
-                
-                const targetVoice = 
-                    voices.find(v => v.lang === 'en-US' && v.name.includes('Samantha')) || 
-                    voices.find(v => v.lang === 'en-US' && v.name.includes('Ava')) ||      
-                    voices.find(v => v.lang === 'en-US' && v.name.includes('Google US English')) || 
-                    voices.find(v => v.lang === 'en-US' && (v.name.includes('Premium') || v.name.includes('Enhanced'))) ||
-                    voices.find(v => v.lang === 'en-US'); 
-
-                if (targetVoice) { 
-                    utterance.voice = targetVoice; 
-                    utterance.lang = targetVoice.lang; 
-                } else { 
-                    utterance.lang = 'en-US'; 
-                }
-                
-                utterance.rate = 0.85; 
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        window.onload = function() {
-            renderBlocks();
-            setTimeout(loadVoices, 500);
-            document.body.addEventListener('click', function() { initAudio(); }, { once: true });
         };
+
+        function renderChallenge1(secId) {
+            const st = challengeState[secId], arena = document.getElementById(`challenge-arena-${secId}`), target = st.targets[st.round], spoken = getSpokenPT(target);
+            const opts = shuffle([target, ...shuffle(data[secId].filter(x => x.pt !== target.pt)).slice(0, 2)]);
+            arena.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-3"><span class="kids-font font-bold text-emerald-700 text-lg">⭐ Desafio 1 (${st.round + 1}/2): Ouça e Ache!</span><button onclick="closeChallengeArena('${secId}')" class="text-xs font-bold text-slate-400 hover:text-slate-600 no-print">✕ Fechar</button></div>
+                <div class="text-center mb-4">
+                    <button onclick="speakPT('Onde está: ${escapeJS(spoken)}?')" class="bg-emerald-500 hover:bg-emerald-600 text-white kids-font font-bold px-6 py-3 rounded-full shadow-md text-lg inline-flex items-center gap-2 transition active:scale-95"><span>🔊</span> Ouvir a Pergunta</button>
+                    <p id="c1-feedback-${secId}" class="mt-2 text-sm font-bold text-indigo-700 min-h-[24px]">Toque na figura certa!</p>
+                </div>
+                <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto">
+                    ${opts.map(o => `<button onclick="answerChallenge1('${secId}','${escapeJS(o.pt)}',this)" class="bg-white hover:bg-emerald-50 border-3 border-emerald-200 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 shadow-sm transition active:scale-95">${renderVisual(o,'w-16 h-16 md:w-20 md:h-20 text-5xl')}<span class="text-xs font-bold text-slate-400 c1-reveal-text">???</span></button>`).join('')}
+                </div>`;
+            speakPT(`Desafio um! Onde está... ${spoken}?`);
+        }
+
+        window.answerChallenge1 = function(secId, clickedPt, btn) {
+            const st = challengeState[secId]; if (!st || st.locked) return;
+            const target = st.targets[st.round], fb = document.getElementById(`c1-feedback-${secId}`);
+            if (clickedPt === target.pt) {
+                st.locked = true; playSound('success'); btn.classList.add('!bg-emerald-100', '!border-emerald-500', 'scale-105');
+                const sp = btn.querySelector('.c1-reveal-text'); if (sp) { sp.textContent = `${target.pt} (${target.en})`; sp.className = 'text-xs sm:text-sm font-extrabold text-emerald-700 kids-font'; }
+                if (fb) fb.textContent = `🎉 Acertou! ${target.pt} — em inglês: ${target.en}!`;
+                speakSequence([{ text: `Muito bem! ${getSpokenPT(target)}!`, lang: 'pt-BR' }, { text: target.en, lang: 'en-US' }]);
+                setTimeout(() => { st.locked = false; if (st.round + 1 < st.targets.length) { st.round++; renderChallenge1(secId); } else { markChallengeCompleted(secId, 1); showChallengeVictory(secId, 1, 'Você completou o Desafio 1!'); } }, 2100);
+            } else {
+                playSound('error'); btn.classList.add('syllable-wrong');
+                const c = getSpokenPT(clickedPt);
+                if (fb) fb.textContent = `Ops! Esse é "${c}". Tente achar "${getSpokenPT(target)}"!`;
+                speakPT(`Ops! Esse é ${c}. Tente de novo!`);
+                setTimeout(() => btn.classList.remove('syllable-wrong'), 500);
+            }
+        };
+
+        function renderChallenge2(secId) {
+            const st = challengeState[secId], arena = document.getElementById(`challenge-arena-${secId}`);
+            arena.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-3"><span class="kids-font font-bold text-sky-700 text-lg">⭐⭐ Desafio 2: Ligue a Figura à Palavra!</span><button onclick="closeChallengeArena('${secId}')" class="text-xs font-bold text-slate-400 hover:text-slate-600 no-print">✕ Fechar</button></div>
+                <p id="c2-feedback-${secId}" class="text-center text-sm font-bold text-indigo-700 mb-4">Toque em uma figura à esquerda e depois na palavra certa à direita!</p>
+                <div class="grid grid-cols-2 gap-4 max-w-xl mx-auto">
+                    <div class="space-y-3">${st.leftItems.map((it, idx) => `<button id="c2-left-${secId}-${idx}" onclick="selectMatch2('${secId}','left',${idx})" class="match-card w-full">${renderVisual(it,'w-12 h-12 text-4xl')}</button>`).join('')}</div>
+                    <div class="space-y-3">${st.rightItems.map((it, idx) => `<button id="c2-right-${secId}-${idx}" onclick="selectMatch2('${secId}','right',${idx})" class="match-card w-full text-sm sm:text-base text-indigo-700"><span>${it.pt}</span></button>`).join('')}</div>
+                </div>`;
+        }
+
+        window.selectMatch2 = function(secId, side, idx) {
+            const st = challengeState[secId]; if (!st) return;
+            playSound('pop');
+            if (side === 'left') {
+                st.selectedLeft = idx; speakPT("Encontre a palavra dessa figura!");
+                st.leftItems.forEach((_, i) => { const el = document.getElementById(`c2-left-${secId}-${i}`); if (el && !el.classList.contains('matched')) el.classList.toggle('selected', i === idx); });
+            } else {
+                st.selectedRight = idx; speakSlowPT(st.rightItems[idx]);
+                st.rightItems.forEach((_, i) => { const el = document.getElementById(`c2-right-${secId}-${i}`); if (el && !el.classList.contains('matched')) el.classList.toggle('selected', i === idx); });
+            }
+            if (st.selectedLeft !== null && st.selectedRight !== null) {
+                const lIt = st.leftItems[st.selectedLeft], rIt = st.rightItems[st.selectedRight];
+                const lEl = document.getElementById(`c2-left-${secId}-${st.selectedLeft}`), rEl = document.getElementById(`c2-right-${secId}-${st.selectedRight}`), fb = document.getElementById(`c2-feedback-${secId}`);
+                if (lIt.pt === rIt.pt) {
+                    playSound('success'); lEl.classList.remove('selected'); rEl.classList.remove('selected'); lEl.classList.add('matched'); rEl.classList.add('matched');
+                    lEl.innerHTML = `${renderVisual(lIt,'w-10 h-10 text-3xl')} <span class="text-xs font-bold">${lIt.en}</span>`; rEl.innerHTML = `<span>✅ ${rIt.pt}</span>`;
+                    st.matchedCount++;
+                    if (fb) fb.textContent = `🎉 Revelado! ${lIt.pt} = ${lIt.en}!`;
+                    speakSequence([{ text: `Acertou! ${getSpokenPT(lIt)}!`, lang: 'pt-BR' }, { text: lIt.en, lang: 'en-US' }]);
+                    if (st.matchedCount === st.items.length) setTimeout(() => { markChallengeCompleted(secId, 2); showChallengeVictory(secId, 2, 'Você ligou todos os objetos corretamente!'); }, 1500);
+                } else {
+                    playSound('error'); lEl.classList.add('wrong'); rEl.classList.add('wrong');
+                    if (fb) fb.textContent = `Ops! Não combinou. Tente novamente!`; speakPT("Quase! Tente de novo!");
+                    setTimeout(() => { lEl.classList.remove('wrong', 'selected'); rEl.classList.remove('wrong', 'selected'); }, 500);
+                }
+                st.selectedLeft = null; st.selectedRight = null;
+            }
+        };
+
+        function renderChallenge3(secId) {
+            const st = challengeState[secId], arena = document.getElementById(`challenge-arena-${secId}`), target = st.targets[st.round];
+            const opts = shuffle([target, ...shuffle(data[secId].filter(x => x.pt !== target.pt)).slice(0, 2)]);
+            arena.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-3"><span class="kids-font font-bold text-amber-700 text-lg">⭐⭐⭐ Desafio 3 (${st.round + 1}/2): Listen in English!</span><button onclick="closeChallengeArena('${secId}')" class="text-xs font-bold text-slate-400 hover:text-slate-600 no-print">✕ Fechar</button></div>
+                <div class="text-center mb-4">
+                    <button onclick="speakEN('Where is the ${escapeJS(target.en)}? ${escapeJS(target.en)}!')" class="bg-amber-500 hover:bg-amber-600 text-white kids-font font-bold px-6 py-3 rounded-full shadow-md text-lg inline-flex items-center gap-2 transition active:scale-95"><span>🇺🇸 🔊</span> Listen Again</button>
+                    <p id="c3-feedback-${secId}" class="mt-2 text-sm font-bold text-indigo-700 min-h-[24px]">Escute em inglês e toque na figura certa!</p>
+                </div>
+                <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto">
+                    ${opts.map(o => `<button onclick="answerChallenge3('${secId}','${escapeJS(o.pt)}',this)" class="bg-white hover:bg-amber-50 border-3 border-amber-200 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 shadow-sm transition active:scale-95">${renderVisual(o,'w-16 h-16 md:w-20 md:h-20 text-5xl')}<span class="text-xs font-bold text-slate-400 c3-reveal-text">???</span></button>`).join('')}
+                </div>`;
+            speakSequence([{ text: "Challenge three! Listen in English!", lang: "en-US" }, { text: `Where is the ${target.en}? ${target.en}!`, lang: "en-US", rate: .78 }]);
+        }
+
+        window.answerChallenge3 = function(secId, clickedPt, btn) {
+            const st = challengeState[secId]; if (!st || st.locked) return;
+            const target = st.targets[st.round], clickedObj = data[secId].find(x => x.pt === clickedPt), fb = document.getElementById(`c3-feedback-${secId}`);
+            if (clickedPt === target.pt) {
+                st.locked = true; playSound('success'); btn.classList.add('!bg-emerald-100', '!border-emerald-500', 'scale-105');
+                const sp = btn.querySelector('.c3-reveal-text'); if (sp) { sp.textContent = `${target.en} • ${target.pt}`; sp.className = 'text-xs sm:text-sm font-extrabold text-emerald-700 kids-font'; }
+                if (fb) fb.textContent = `🌟 Awesome! ${target.en} = ${target.pt}!`;
+                speakSequence([{ text: `Great job! ${target.en}!`, lang: 'en-US' }, { text: getSpokenPT(target), lang: 'pt-BR' }]);
+                setTimeout(() => { st.locked = false; if (st.round + 1 < st.targets.length) { st.round++; renderChallenge3(secId); } else { markChallengeCompleted(secId, 3); showChallengeVictory(secId, 3, 'Excelente ouvido em inglês! You did it!'); } }, 2100);
+            } else {
+                playSound('error'); btn.classList.add('syllable-wrong');
+                if (fb) fb.textContent = `Oops! That's "${clickedObj.en}". Find "${target.en}"!`;
+                speakEN(`No, that is ${clickedObj.en}. Try again!`);
+                setTimeout(() => btn.classList.remove('syllable-wrong'), 500);
+            }
+        };
+
+        function renderChallenge4(secId) {
+            const st = challengeState[secId], arena = document.getElementById(`challenge-arena-${secId}`), cols = ['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6','#ec4899'];
+            const slots = st.cleanWord.split('').map((ch, i) => `<div class="w-9 h-11 sm:w-11 sm:h-12 rounded-xl border-2 flex items-center justify-center kids-font text-xl sm:text-2xl font-bold ${i < st.typedIndex ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm' : 'bg-white border-dashed border-purple-300 text-slate-300'}">${i < st.typedIndex ? ch : '_'}</div>`).join('');
+            const btns = st.letters.map((l, i) => `<button onclick="tapLetterChallenge4('${secId}',${l.id},this)" ${l.used ? 'disabled' : ''} class="kids-font text-xl sm:text-2xl font-bold text-white w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-md transition active:scale-90 ${l.used ? 'opacity-25 scale-90 pointer-events-none' : 'hover:scale-105'}" style="background-color:${cols[i % cols.length]};">${l.ch}</button>`).join('');
+            const head = st.isBonusWord
+                ? `<div class="bg-white border-2 border-purple-200 rounded-2xl px-4 py-3 flex items-center gap-3 shadow-sm max-w-md"><button onclick="speakPT('${escapeJS(getSpokenPT(st.target))}! ${escapeJS(st.target.hint)}')" class="w-14 h-14 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-3xl flex-shrink-0">🔊</button><div class="text-left"><span class="text-[11px] font-bold uppercase text-purple-500">✍️ Palavra Especial (Nome / Termo)</span><p class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">${st.target.hint}</p><p class="text-xs text-slate-500 mt-0.5">Em inglês: <strong class="text-indigo-700">${st.target.en}</strong></p></div></div>`
+                : `<div class="flex items-center gap-4"><button onclick="speakSlowPT('${escapeJS(st.target.pt)}')" class="w-20 h-20 bg-white rounded-full border-3 border-purple-200 flex items-center justify-center shadow-sm p-2">${renderVisual(st.target,'w-14 h-14 text-5xl')}</button><div class="text-left"><button onclick="speakSlowPT('${escapeJS(st.target.pt)}')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">🔊 Ouvir Palavra</button><div class="text-xs text-slate-500 font-semibold mt-1">Em inglês: <strong class="text-indigo-700">${st.target.en}</strong></div></div></div>`;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-3"><span class="kids-font font-bold text-purple-700 text-lg">⭐⭐⭐⭐ Desafio 4: Monte a Palavra!</span><button onclick="closeChallengeArena('${secId}')" class="text-xs font-bold text-slate-400 hover:text-slate-600 no-print">✕ Fechar</button></div>
+                <div class="flex flex-col items-center gap-4">${head}<div class="flex flex-wrap justify-center gap-1.5">${slots}</div><p id="c4-feedback-${secId}" class="text-sm font-bold text-purple-700 min-h-[20px]">Toque nas letras na ordem certa!</p><div class="flex flex-wrap justify-center gap-2 max-w-lg">${btns}</div></div>`;
+        }
+
+        window.tapLetterChallenge4 = function(secId, id, btn) {
+            const st = challengeState[secId]; if (!st) return;
+            const l = st.letters.find(x => x.id === id); if (!l || l.used) return;
+            const exp = st.cleanWord[st.typedIndex];
+            if (l.ch === exp) {
+                playSound('plim'); l.used = true; st.typedIndex++; renderChallenge4(secId);
+                if (st.typedIndex === st.cleanWord.length) {
+                    playSound('success');
+                    speakSequence([{ text: `Parabéns! Você montou ${getSpokenPT(st.target)}!`, lang: 'pt-BR' }, { text: st.target.en, lang: 'en-US' }]);
+                    setTimeout(() => { markChallengeCompleted(secId, 4); showChallengeVictory(secId, 4, `Palavra revelada: ${st.target.pt} (${st.target.en})!`, st.cleanWord); }, 1700);
+                } else { speakText(l.ch.toLowerCase(), 'pt-BR', 1.0); }
+            } else {
+                playSound('error'); btn.classList.add('syllable-wrong');
+                const fb = document.getElementById(`c4-feedback-${secId}`); if (fb) fb.textContent = `Ops! A próxima letra é "${exp}"!`;
+                speakPT('Ops! Tente outra letra!');
+                setTimeout(() => btn.classList.remove('syllable-wrong'), 450);
+            }
+        };
+
+        function renderChallenge5(secId) {
+            const st = challengeState[secId], arena = document.getElementById(`challenge-arena-${secId}`);
+            arena.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-3"><span class="kids-font font-bold text-rose-700 text-lg">⭐⭐⭐⭐⭐ Super Desafio 5: Bilíngue + Escrita!</span><button onclick="closeChallengeArena('${secId}')" class="text-xs font-bold text-slate-400 hover:text-slate-600 no-print">✕ Fechar</button></div>
+                <p id="c5-feedback-${secId}" class="text-center text-sm font-bold text-rose-700 mb-4">🇺🇸 Ligue a palavra em Inglês à figura certa!</p>
+                <div class="grid grid-cols-2 gap-4 max-w-xl mx-auto">
+                    <div class="space-y-3">${st.leftItems.map((it, idx) => `<button id="c5-left-${secId}-${idx}" onclick="selectMatch5('${secId}','left',${idx})" class="match-card w-full text-sm sm:text-base text-sky-800 bg-sky-50/40"><span>🔊 ${it.en}</span></button>`).join('')}</div>
+                    <div class="space-y-3">${st.rightItems.map((it, idx) => `<button id="c5-right-${secId}-${idx}" onclick="selectMatch5('${secId}','right',${idx})" class="match-card w-full">${renderVisual(it,'w-12 h-12 text-4xl')}</button>`).join('')}</div>
+                </div>`;
+        }
+
+        window.selectMatch5 = function(secId, side, idx) {
+            const st = challengeState[secId]; if (!st) return;
+            playSound('pop');
+            if (side === 'left') {
+                st.selectedLeft = idx; speakEN(st.leftItems[idx].en);
+                st.leftItems.forEach((_, i) => { const el = document.getElementById(`c5-left-${secId}-${i}`); if (el && !el.classList.contains('matched')) el.classList.toggle('selected', i === idx); });
+            } else {
+                st.selectedRight = idx; speakPT("Qual é essa palavra em inglês?");
+                st.rightItems.forEach((_, i) => { const el = document.getElementById(`c5-right-${secId}-${i}`); if (el && !el.classList.contains('matched')) el.classList.toggle('selected', i === idx); });
+            }
+            if (st.selectedLeft !== null && st.selectedRight !== null) {
+                const lIt = st.leftItems[st.selectedLeft], rIt = st.rightItems[st.selectedRight];
+                const lEl = document.getElementById(`c5-left-${secId}-${st.selectedLeft}`), rEl = document.getElementById(`c5-right-${secId}-${st.selectedRight}`), fb = document.getElementById(`c5-feedback-${secId}`);
+                if (lIt.pt === rIt.pt) {
+                    playSound('success'); lEl.classList.remove('selected'); rEl.classList.remove('selected'); lEl.classList.add('matched'); rEl.classList.add('matched');
+                    lEl.innerHTML = `<span>✅ ${lIt.en}</span>`; rEl.innerHTML = `${renderVisual(rIt,'w-9 h-9 text-2xl')} <span class="text-xs font-bold">${rIt.pt}</span>`;
+                    st.matchedCount++;
+                    if (fb) fb.textContent = `🚀 Perfeito! ${lIt.en} = ${lIt.pt}!`;
+                    speakSequence([{ text: `${lIt.en}!`, lang: 'en-US' }, { text: `${getSpokenPT(lIt)}!`, lang: 'pt-BR' }]);
+                    if (st.matchedCount === st.items.length) {
+                        const tw = st.writingTarget.pt.replace(/-/g, ''), eh = st.writingTarget.hint ? ` (${st.writingTarget.hint})` : '';
+                        setTimeout(() => { markChallengeCompleted(secId, 5); showChallengeVictory(secId, 5, `Incrível! Missão extra: escreva "${tw}"${eh} na Lousa Mágica!`, tw); }, 1500);
+                    }
+                } else {
+                    playSound('error'); lEl.classList.add('wrong'); rEl.classList.add('wrong');
+                    if (fb) fb.textContent = `Oops! Tente combinar novamente!`; speakEN("Try again!");
+                    setTimeout(() => { lEl.classList.remove('wrong', 'selected'); rEl.classList.remove('wrong', 'selected'); }, 500);
+                }
+                st.selectedLeft = null; st.selectedRight = null;
+            }
+        };
+
+        function showChallengeVictory(secId, level, msg, writeWord = null) {
+            const arena = document.getElementById(`challenge-arena-${secId}`); if (!arena) return;
+            arena.innerHTML = `
+                <div class="text-center py-4 space-y-3 animate-pop">
+                    <div class="text-5xl">🏆⭐🎉</div>
+                    <h4 class="kids-font text-2xl text-emerald-700">Desafio ${level} Concluído!</h4>
+                    <p class="text-slate-600 font-semibold">${msg}</p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2 no-print">
+                        <button onclick="startChallenge('${secId}',${level})" class="bg-white border-2 border-indigo-200 text-indigo-700 kids-font font-bold px-4 py-2 rounded-full">🔄 Jogar de Novo</button>
+                        ${level < 5 ? `<button onclick="startChallenge('${secId}',${level + 1})" class="bg-indigo-600 hover:bg-indigo-700 text-white kids-font font-bold px-5 py-2.5 rounded-full shadow-md">Próximo Desafio ➡️</button>` : ''}
+                        ${writeWord ? `<button onclick="launchWritingMission('${secId}','${escapeJS(writeWord)}')" class="bg-purple-600 hover:bg-purple-700 text-white kids-font font-bold px-5 py-2.5 rounded-full shadow-md">✍️ Escrever "${writeWord}" na Lousa!</button>` : ''}
+                    </div>
+                </div>`;
+        }
+
+        window.launchWritingMission = function(secId, word) {
+            setBoardTraceGuide(secId, word);
+            const sel = document.getElementById(`board-guide-select-${secId}`); if (sel) sel.value = word;
+            document.getElementById(`board-wrapper-${secId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => { lockBoard(secId); openToolsForBoard(secId, 'letters'); speakPT(`Agora escreva ou monte a palavra ${word.toLowerCase()} na lousa mágica!`); }, 500);
+        };
+
+        /* =====================================================================
+           7. LOUSA INTERATIVA, TRAVA AUTOMÁTICA DE TELA & CAIXA MÁGICA
+           ===================================================================== */
+        const boards = {};
+        let activeBoardId = 'ya', lockedBoardId = null, savedScrollY = 0;
+        const toolState = { mode: 'pen', color: '#2563eb', size: 8 };
+
+        const PALETTE_COLORS = [
+            { name: 'Preto', hex: '#1e293b' }, { name: 'Vermelho', hex: '#ef4444' }, { name: 'Laranja', hex: '#f97316' },
+            { name: 'Amarelo', hex: '#eab308' }, { name: 'Verde', hex: '#22c55e' }, { name: 'Azul', hex: '#2563eb' },
+            { name: 'Roxo', hex: '#9333ea' }, { name: 'Rosa', hex: '#ec4899' }, { name: 'Marrom', hex: '#92400e' }
+        ];
+
+        const SHAPES_LIST = [
+            { id: 'circle', pt: 'Círculo', en: 'Circle', svg: c => `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="42" fill="${c}" stroke="#fff" stroke-width="5"/></svg>` },
+            { id: 'square', pt: 'Quadrado', en: 'Square', svg: c => `<svg viewBox="0 0 100 100" class="w-full h-full"><rect x="12" y="12" width="76" height="76" rx="12" fill="${c}" stroke="#fff" stroke-width="5"/></svg>` },
+            { id: 'triangle', pt: 'Triângulo', en: 'Triangle', svg: c => `<svg viewBox="0 0 100 100" class="w-full h-full"><polygon points="50,10 92,88 8,88" fill="${c}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>` },
+            { id: 'star', pt: 'Estrela', en: 'Star', svg: c => `<svg viewBox="0 0 100 100" class="w-full h-full"><polygon points="50,6 63,36 95,39 70,60 78,92 50,74 22,92 30,60 5,39 37,36" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>` },
+            { id: 'heart', pt: 'Coração', en: 'Heart', svg: c => `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M50 88 C20 68 8 50 8 33 C8 18 20 8 33 8 C42 8 47 14 50 20 C53 14 58 8 67 8 C80 8 92 18 92 33 C92 50 80 68 50 88 Z" fill="${c}" stroke="#fff" stroke-width="4"/></svg>` },
+            { id: 'diamond', pt: 'Losango', en: 'Diamond', svg: c => `<svg viewBox="0 0 100 100" class="w-full h-full"><polygon points="50,6 92,50 50,94 8,50" fill="${c}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>` }
+        ];
+
+        function initAllBoards() {
+            sectionsMeta.forEach(sec => {
+                const canvas = document.getElementById(`canvas-${sec.id}`), stage = document.getElementById(`board-stage-${sec.id}`);
+                if (!canvas || !stage) return;
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                boards[sec.id] = { canvas, ctx, stage, drawing: false, hasStrokes: false, lastX: 0, lastY: 0, history: [], nextTileX: 24, nextTileY: 26 };
+                saveCanvasSnapshot(sec.id);
+
+                const getPos = (cx, cy) => { const r = canvas.getBoundingClientRect(); return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) }; };
+                const startDraw = e => {
+                    if (lockedBoardId !== sec.id) lockBoard(sec.id, true); else setActiveBoard(sec.id);
+                    if (toolState.mode === 'move') { clearSelectedTiles(sec.id); return; }
+                    if (e.cancelable) e.preventDefault();
+                    clearSelectedTiles(sec.id);
+                    const b = boards[sec.id], pt = e.touches ? e.touches[0] : e, pos = getPos(pt.clientX, pt.clientY);
+                    b.drawing = true; b.hasStrokes = true; b.lastX = pos.x; b.lastY = pos.y;
+                    b.ctx.save(); applyBrushStyle(b.ctx); b.ctx.beginPath(); b.ctx.moveTo(pos.x, pos.y); b.ctx.lineTo(pos.x + .1, pos.y + .1); b.ctx.stroke(); b.ctx.restore();
+                };
+                const moveDraw = e => {
+                    const b = boards[sec.id]; if (!b.drawing) return;
+                    if (e.cancelable) e.preventDefault();
+                    const pt = e.touches ? e.touches[0] : e, pos = getPos(pt.clientX, pt.clientY);
+                    b.ctx.save(); applyBrushStyle(b.ctx); b.ctx.beginPath(); b.ctx.moveTo(b.lastX, b.lastY); b.ctx.lineTo(pos.x, pos.y); b.ctx.stroke(); b.ctx.restore();
+                    b.lastX = pos.x; b.lastY = pos.y;
+                };
+                const endDraw = () => { const b = boards[sec.id]; if (!b.drawing) return; b.drawing = false; saveCanvasSnapshot(sec.id); persistBoardState(sec.id); };
+
+                canvas.addEventListener('pointerdown', startDraw, { passive: false });
+                canvas.addEventListener('pointermove', moveDraw, { passive: false });
+                canvas.addEventListener('pointerup', endDraw);
+                canvas.addEventListener('pointercancel', endDraw);
+                canvas.addEventListener('pointerleave', endDraw);
+                stage.addEventListener('touchstart', () => { if (lockedBoardId !== sec.id) lockBoard(sec.id, true); }, { passive: true });
+                stage.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+                restoreBoardState(sec.id);
+            });
+            renderToolPalettes();
+            updateActiveBoardIndicators();
+        }
+
+        function applyBrushStyle(ctx) {
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            if (toolState.mode === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = toolState.size * 3.2; ctx.globalAlpha = 1; }
+            else if (toolState.mode === 'marker') { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = toolState.color; ctx.lineWidth = toolState.size * 2.2; ctx.globalAlpha = .45; }
+            else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = toolState.color; ctx.lineWidth = toolState.size; ctx.globalAlpha = 1; }
+        }
+
+        function saveCanvasSnapshot(secId) {
+            const b = boards[secId]; if (!b) return;
+            try { b.history.push(b.ctx.getImageData(0, 0, b.canvas.width, b.canvas.height)); if (b.history.length > 20) b.history.shift(); } catch (e) {}
+        }
+
+        window.undoBoard = function(secId = activeBoardId) {
+            const b = boards[secId]; if (!b) return;
+            if (b.history.length > 1) { b.history.pop(); b.ctx.putImageData(b.history[b.history.length - 1], 0, 0); b.hasStrokes = b.history.length > 1; playSound('pop'); persistBoardState(secId); }
+            else showToast('Nada mais para desfazer nesta lousa!');
+        };
+
+        window.clearBoard = function(secId, silent = false) {
+            const b = boards[secId]; if (!b) return;
+            b.ctx.clearRect(0, 0, b.canvas.width, b.canvas.height); b.hasStrokes = false; b.history = []; saveCanvasSnapshot(secId);
+            const layer = document.getElementById(`items-layer-${secId}`); if (layer) layer.innerHTML = '';
+            b.nextTileX = 24; b.nextTileY = 26;
+            if (!silent) { playSound('pop'); persistBoardState(secId); showToast(`Lousa ${getSectionLabel(secId)} limpinha! ✨`); }
+        };
+        window.clearActiveBoard = () => clearBoard(activeBoardId);
+
+        window.setBoardTraceGuide = function(secId, word, silent = false) {
+            const el = document.getElementById(`board-guide-${secId}`); if (el) el.textContent = word || '';
+            if (!silent) { persistBoardState(secId); if (word) { playSound('pop'); speakPT(`Guia ativada: ${word.toLowerCase()}!`); } }
+        };
+        window.toggleLinedPaper = () => { document.getElementById(`board-stage-${activeBoardId}`)?.classList.toggle('lined-paper'); playSound('pop'); persistBoardState(activeBoardId); };
+
+        function setActiveBoard(secId) { activeBoardId = secId; updateActiveBoardIndicators(); }
+        function updateActiveBoardIndicators() {
+            const pill = document.getElementById('dock-active-board-pill'), btn = document.getElementById('dock-lock-btn');
+            if (pill) pill.textContent = `Lousa: ${getSectionLabel(activeBoardId)}`;
+            if (btn) {
+                const isL = lockedBoardId === activeBoardId;
+                btn.textContent = isL ? '🔓 Destravar Tela' : '🔒 Travar Tela';
+                btn.className = isL ? 'text-xs font-bold bg-amber-400 text-slate-900 px-3 py-1 rounded-full shadow-sm' : 'text-xs font-bold bg-indigo-600 text-white px-3 py-1 rounded-full shadow-sm';
+            }
+        }
+
+        window.lockBoard = function(secId, silent = false) {
+            if (lockedBoardId && lockedBoardId !== secId) unlockPageScroll(true);
+            setActiveBoard(secId);
+            if (!document.body.classList.contains('scroll-locked')) {
+                savedScrollY = window.scrollY || window.pageYOffset || 0;
+                document.body.style.top = `-${savedScrollY}px`;
+                document.body.classList.add('scroll-locked');
+            }
+            lockedBoardId = secId;
+            document.getElementById(`board-wrapper-${secId}`)?.classList.add('board-locked');
+            const btn = document.getElementById(`board-lock-btn-${secId}`);
+            if (btn) { btn.textContent = '🔓 Destravar Página'; btn.className = 'text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-900 px-3.5 py-1.5 rounded-full shadow-sm transition'; }
+            const st = document.getElementById(`board-status-${secId}`);
+            if (st) st.textContent = '🔒 TELA TRAVADA! Pode desenhar à vontade sem a página mexer. Toque em "Destravar" para rolar.';
+            document.getElementById('locked-board-name').textContent = getSectionLabel(secId);
+            document.getElementById('lock-top-banner')?.classList.add('visible');
+            updateActiveBoardIndicators();
+            if (!silent) { playSound('pop'); showToast(`🔒 Tela travada na Lousa ${getSectionLabel(secId)}!`); }
+        };
+
+        window.unlockPageScroll = function(silent = false) {
+            if (!lockedBoardId && !document.body.classList.contains('scroll-locked')) return;
+            const prev = lockedBoardId; lockedBoardId = null;
+            document.body.classList.remove('scroll-locked'); document.body.style.top = ''; window.scrollTo(0, savedScrollY);
+            if (prev) {
+                document.getElementById(`board-wrapper-${prev}`)?.classList.remove('board-locked');
+                const btn = document.getElementById(`board-lock-btn-${prev}`);
+                if (btn) { btn.textContent = '🔒 Travar Tela p/ Escrever'; btn.className = 'text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-full shadow-sm transition'; }
+                const st = document.getElementById(`board-status-${prev}`);
+                if (st) st.textContent = '💡 Dica: Ao tocar na lousa, a página trava automaticamente para desenhar sem rolar!';
+            }
+            document.getElementById('lock-top-banner')?.classList.remove('visible');
+            updateActiveBoardIndicators();
+            if (!silent) { playSound('pop'); showToast('🔓 Página destravada! Já pode rolar.'); }
+        };
+
+        window.toggleBoardLock = secId => lockedBoardId === secId ? unlockPageScroll() : lockBoard(secId);
+        window.toggleActiveBoardLock = () => toggleBoardLock(activeBoardId);
+        window.toggleToolDock = (force = null) => {
+            const d = document.getElementById('floating-dock'); if (!d) return;
+            const open = force !== null ? force : d.classList.contains('dock-hidden');
+            d.classList.toggle('dock-hidden', !open);
+            if (force === null) playSound('pop');
+        };
+        window.openToolsForBoard = (secId, tab = 'draw') => { setActiveBoard(secId); switchDockTab(tab); toggleToolDock(true); };
+
+        window.switchDockTab = function(tab) {
+            ['draw','shapes','letters'].forEach(t => {
+                document.getElementById(`dock-tab-${t}`)?.classList.toggle('hidden', t !== tab);
+                const b = document.getElementById(`tab-btn-${t}`);
+                if (b) b.className = t === tab ? 'kids-font py-2 px-2 rounded-xl text-sm font-bold bg-purple-600 text-white shadow-sm transition' : 'kids-font py-2 px-2 rounded-xl text-sm font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 transition';
+            });
+            playSound('pop');
+        };
+
+        window.setTool = function(mode) {
+            toolState.mode = mode;
+            ['pen','marker','eraser','move'].forEach(m => {
+                const b = document.getElementById(`tool-${m}`);
+                if (b) b.className = m === mode ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+            });
+            sectionsMeta.forEach(s => { const c = document.getElementById(`canvas-${s.id}`); if (c) c.style.cursor = mode === 'move' ? 'default' : 'crosshair'; });
+            playSound('pop');
+        };
+
+        window.setBrushSize = function(sz) {
+            toolState.size = sz;
+            [4,8,16].forEach(s => {
+                const b = document.getElementById(`size-${s}`);
+                if (b) b.className = s === sz ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600' : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200';
+            });
+            playSound('pop');
+        };
+
+        window.setBrushColor = function(hex) {
+            toolState.color = hex; if (toolState.mode === 'eraser') setTool('pen');
+            document.querySelectorAll('.color-swatch').forEach(el => el.classList.toggle('active-swatch', el.dataset.color === hex));
+            renderShapesPalette(); playSound('pop');
+        };
+
+        function renderToolPalettes() {
+            const pHTML = PALETTE_COLORS.map(c => `<button onclick="setBrushColor('${c.hex}')" data-color="${c.hex}" class="color-swatch ${c.hex === toolState.color ? 'active-swatch' : ''}" style="background-color:${c.hex};" title="${c.name}"></button>`).join('');
+            document.getElementById('color-palette').innerHTML = pHTML;
+            document.getElementById('shapes-color-palette').innerHTML = pHTML;
+            renderShapesPalette();
+
+            const sylColors = ['#ef4444','#3b82f6','#22c55e','#f97316','#9333ea','#d97706','#ec4899','#0ea5e9'];
+            const quickSyls = ['YA','YE','YI','YO','YU','YIN','YANG','NY','GY','BY','BOY','KEY','LEY','RY','PLAY','SPRAY','RA','TI','GA','CA','AN','RI'];
+            document.getElementById('kbd-syllables').innerHTML = quickSyls.map((s, i) => `<button onclick="addLetterTile('${s}','${sylColors[i % sylColors.length]}')" class="kbd-letter-btn" style="background-color:${sylColors[i % sylColors.length]};">${s}</button>`).join('');
+            document.getElementById('kbd-alphabet').innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÂÊÔÃÕÇ'.split('').map((ch, i) => `<button onclick="addLetterTile('${ch}','${sylColors[i % sylColors.length]}')" class="kbd-letter-btn" style="background-color:${sylColors[i % sylColors.length]};">${ch}</button>`).join('');
+        }
+
+        function renderShapesPalette() {
+            const c = document.getElementById('shapes-palette'); if (!c) return;
+            c.innerHTML = SHAPES_LIST.map(sh => `<button onclick="addShapeTile('${sh.id}')" class="bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 rounded-2xl p-2 flex flex-col items-center gap-1 transition active:scale-90"><div class="w-10 h-10">${sh.svg(toolState.color)}</div><span class="text-[11px] font-bold text-slate-600">${sh.pt}</span></button>`).join('');
+        }
+
+        function clearSelectedTiles(secId) {
+            document.getElementById(`items-layer-${secId}`)?.querySelectorAll('.selected-tile').forEach(el => el.classList.remove('selected-tile'));
+        }
+
+        function attachDraggableBehavior(tile, secId, onTap) {
+            let drag = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
+            tile.addEventListener('pointerdown', e => {
+                if (e.target.classList.contains('tile-delete-btn')) return;
+                if (lockedBoardId !== secId) lockBoard(secId, true);
+                e.stopPropagation(); if (e.cancelable) e.preventDefault();
+                clearSelectedTiles(secId); tile.classList.add('selected-tile', 'dragging');
+                drag = true; moved = false;
+                const pt = e.touches ? e.touches[0] : e; sx = pt.clientX; sy = pt.clientY; sl = parseFloat(tile.style.left) || 0; st = parseFloat(tile.style.top) || 0;
+                if (tile.setPointerCapture && e.pointerId !== undefined) try { tile.setPointerCapture(e.pointerId); } catch (_) {}
+            }, { passive: false });
+            tile.addEventListener('pointermove', e => {
+                if (!drag) return;
+                e.stopPropagation(); if (e.cancelable) e.preventDefault();
+                const pt = e.touches ? e.touches[0] : e, dx = pt.clientX - sx, dy = pt.clientY - sy;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const stage = document.getElementById(`board-stage-${secId}`);
+                tile.style.left = `${Math.min(Math.max(0, stage.clientWidth - tile.offsetWidth), Math.max(0, sl + dx))}px`;
+                tile.style.top = `${Math.min(Math.max(0, stage.clientHeight - tile.offsetHeight), Math.max(0, st + dy))}px`;
+            }, { passive: false });
+            const end = () => { if (!drag) return; drag = false; tile.classList.remove('dragging'); if (moved) persistBoardState(secId); else if (onTap) onTap(); };
+            tile.addEventListener('pointerup', end); tile.addEventListener('pointercancel', end);
+        }
+
+        function createLetterTileOnBoard(secId, text, bg, left, top, restoring = false) {
+            const layer = document.getElementById(`items-layer-${secId}`); if (!layer) return;
+            const tile = document.createElement('div');
+            tile.className = `draggable-tile letter-magnet ${restoring ? '' : 'animate-pop'}`;
+            tile.dataset.tileType = 'letter'; tile.dataset.tileValue = text; tile.dataset.tileColor = bg; tile.dataset.letter = text;
+            tile.style.cssText = `background-color:${bg};left:${left}px;top:${top}px;`;
+            tile.innerHTML = `<span>${text}</span><button class="tile-delete-btn" title="Remover">×</button>`;
+            tile.querySelector('.tile-delete-btn').addEventListener('click', e => { e.stopPropagation(); playSound('pop'); tile.remove(); persistBoardState(secId); });
+            attachDraggableBehavior(tile, secId, () => { playSound('pop'); speakText(text.toLowerCase(), 'pt-BR', .95); });
+            layer.appendChild(tile);
+        }
+
+        window.addLetterTile = function(text, bg) {
+            initAudio(); playSound('pop');
+            const secId = activeBoardId, b = boards[secId], stage = document.getElementById(`board-stage-${secId}`); if (!b || !stage) return;
+            const w = Math.max(54, text.length * 24 + 20);
+            if (b.nextTileX + w > stage.clientWidth - 20) { b.nextTileX = 24; b.nextTileY += 68; if (b.nextTileY > stage.clientHeight - 70) b.nextTileY = 26; }
+            createLetterTileOnBoard(secId, text, bg, b.nextTileX, b.nextTileY, false);
+            b.nextTileX += w + 8;
+            persistBoardState(secId); speakText(text.toLowerCase(), 'pt-BR', .98);
+        };
+
+        function createShapeTileOnBoard(secId, shapeId, color, left, top, restoring = false) {
+            const sh = SHAPES_LIST.find(s => s.id === shapeId), layer = document.getElementById(`items-layer-${secId}`); if (!sh || !layer) return;
+            const tile = document.createElement('div');
+            tile.className = `draggable-tile shape-magnet ${restoring ? '' : 'animate-pop'}`;
+            tile.dataset.tileType = 'shape'; tile.dataset.tileValue = shapeId; tile.dataset.tileColor = color;
+            tile.style.cssText = `left:${left}px;top:${top}px;`;
+            tile.innerHTML = `${sh.svg(color)}<button class="tile-delete-btn" title="Remover">×</button>`;
+            tile.querySelector('.tile-delete-btn').addEventListener('click', e => { e.stopPropagation(); playSound('pop'); tile.remove(); persistBoardState(secId); });
+            const say = () => speakSequence([{ text: sh.pt, lang: 'pt-BR' }, { text: sh.en, lang: 'en-US' }]);
+            attachDraggableBehavior(tile, secId, () => { playSound('pop'); say(); });
+            layer.appendChild(tile);
+            if (!restoring) say();
+        }
+
+        window.addShapeTile = function(shapeId) {
+            initAudio(); playSound('pop');
+            const secId = activeBoardId, stage = document.getElementById(`board-stage-${secId}`); if (!stage) return;
+            createShapeTileOnBoard(secId, shapeId, toolState.color, Math.max(20, Math.floor(Math.random() * Math.max(40, stage.clientWidth - 110))), Math.max(20, Math.floor(Math.random() * Math.max(40, stage.clientHeight - 110))), false);
+            persistBoardState(secId);
+        };
+
+        window.readBoardLetters = function(secId) {
+            const layer = document.getElementById(`items-layer-${secId}`); if (!layer) return;
+            const tiles = Array.from(layer.querySelectorAll('.letter-magnet'));
+            if (!tiles.length) { showToast('Adicione letras do Caça-Letras na lousa primeiro! 🔤'); speakPT('Coloque letras coloridas na lousa para eu ler!'); return; }
+            tiles.sort((a, b) => (Math.round((parseFloat(a.style.top) || 0) / 45) - Math.round((parseFloat(b.style.top) || 0) / 45)) || ((parseFloat(a.style.left) || 0) - (parseFloat(b.style.left) || 0)));
+            const w = tiles.map(t => t.dataset.letter).join('');
+            playSound('success'); showToast(`🔊 Palavra montada: ${w}`); speakText(w.toLowerCase(), 'pt-BR', .85);
+        };
+
+        function setupSectionObserver() {
+            if (!('IntersectionObserver' in window)) return;
+            const obs = new IntersectionObserver(entries => {
+                if (lockedBoardId) return;
+                entries.forEach(en => { if (en.isIntersecting) { const id = en.target.id.replace('sec-', ''); if (boards[id]) setActiveBoard(id); } });
+            }, { threshold: .25 });
+            sectionsMeta.forEach(s => { const el = document.getElementById(`sec-${s.id}`); if (el) obs.observe(el); });
+        }
+
+        window.addEventListener('beforeprint', () => {
+            sectionsMeta.forEach(sec => {
+                const b = boards[sec.id], img = document.getElementById(`print-img-${sec.id}`);
+                if (b && b.canvas && img) { try { img.src = b.canvas.toDataURL('image/png'); } catch (_) {} }
+            });
+        });
+
+        window.addEventListener('load', () => {
+            renderAllSections();
+            loadStudentName();
+            setupSectionObserver();
+            setTimeout(loadVoices, 400);
+            setTimeout(loadVoices, 1200);
+            document.body.addEventListener('pointerdown', initAudio, { once: true });
+        });
     </script>
 </body>
 </html>
